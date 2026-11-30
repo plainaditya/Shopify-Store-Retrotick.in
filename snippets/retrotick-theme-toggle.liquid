@@ -36,39 +36,4 @@
   </button>
 </div>
 
-<script>
-  (function() {
-    function initThemeToggle() {
-      var btn = document.getElementById('RtThemeToggleBtn');
-      var label = document.getElementById('RtToggleLabel');
-      if (!btn) return;
-
-      function updateLabel(theme) {
-        if (label) {
-          label.textContent = theme === 'light' ? 'Light' : 'Dark';
-        }
-      }
-
-      var current = document.documentElement.getAttribute('data-theme') || 'light';
-      updateLabel(current);
-
-      btn.addEventListener('click', function(e) {
-        e.preventDefault();
-        var currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
-        var newTheme = currentTheme === 'light' ? 'dark' : 'light';
-
-        document.documentElement.setAttribute('data-theme', newTheme);
-        try {
-          localStorage.setItem('retrotick_theme', newTheme);
-        } catch (err) {}
-        updateLabel(newTheme);
-      });
-    }
-
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', initThemeToggle);
-    } else {
-      initThemeToggle();
-    }
-  })();
-</script>
+<script>(function(){function n(){var a=document.getElementById("RtThemeToggleBtn"),r=document.getElementById("RtToggleLabel");if(!a)return;function d(e){r&&(r.textContent=e==="light"?"Light":"Dark")}var m=document.documentElement.getAttribute("data-theme")||"light";d(m),a.addEventListener("click",function(e){e.preventDefault();var o=document.documentElement.getAttribute("data-theme")||"light",t=o==="light"?"dark":"light";document.documentElement.setAttribute("data-theme",t);try{localStorage.setItem("retrotick_theme",t)}catch{}d(t)})}document.readyState==="loading"?document.addEventListener("DOMContentLoaded",n):n()})();</script>

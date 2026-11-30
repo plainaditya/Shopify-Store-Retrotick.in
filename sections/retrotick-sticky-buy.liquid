@@ -21,12 +21,12 @@
         {%- else -%}
           <img
             class="rt-sticky-thumb"
-            src="{{ 'casio-fallback-dial.jpg' | asset_url }}"
+            src="{{ 'casio-fallback-dial-thumb.jpg' | asset_url }}"
             alt="{{ current_prod.title | escape }}"
             loading="lazy"
             decoding="async"
             width="48"
-            height="48"
+            height="71"
           >
         {%- endif -%}
       </div>
@@ -54,97 +54,7 @@
   </div>
 </div>
 
-<script>
-  (function() {
-    function initStickyBar() {
-      const stickyBar = document.getElementById('RtStickyBar');
-      const heroSection = document.getElementById('TheWatch') || document.querySelector('.product-information') || document.querySelector('.product-details');
-
-      if (!stickyBar || !heroSection) return;
-
-      const btn = document.getElementById('RtStickyBtn');
-      if (btn) {
-        btn.addEventListener('click', function(e) {
-          e.preventDefault();
-          const target = document.querySelector('.rt-btn-buy-now') || document.querySelector('form[action*="/cart/add"] button[type="submit"]') || document.getElementById('TheWatch') || document.querySelector('.product-details');
-          if (target) {
-            target.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            if (target.tagName === 'BUTTON' && !target.disabled) {
-              target.focus();
-            }
-          }
-        });
-      }
-
-      function isCartOpen() {
-        const cartDrawer = document.getElementById('cart-drawer');
-        if (cartDrawer && cartDrawer.hasAttribute('open')) return true;
-        if (document.querySelector('dialog.theme-drawer__dialog[open]')) return true;
-        return false;
-      }
-
-      function updateVisibility(entries) {
-        if (isCartOpen()) {
-          stickyBar.classList.remove('visible');
-          stickyBar.setAttribute('aria-hidden', 'true');
-          return;
-        }
-
-        if (entries) {
-          entries.forEach(function(entry) {
-            if (!entry.isIntersecting && entry.boundingClientRect.top < 0) {
-              stickyBar.classList.add('visible');
-              stickyBar.setAttribute('aria-hidden', 'false');
-            } else {
-              stickyBar.classList.remove('visible');
-              stickyBar.setAttribute('aria-hidden', 'true');
-            }
-          });
-        }
-      }
-
-      // Hide sticky bar when cart drawer is opened
-      document.addEventListener('theme-drawer:open', function() {
-        stickyBar.classList.remove('visible');
-        stickyBar.setAttribute('aria-hidden', 'true');
-      });
-
-      if ('IntersectionObserver' in window) {
-        const observer = new IntersectionObserver(updateVisibility, { threshold: [0], rootMargin: '-60px 0px 0px 0px' });
-        observer.observe(heroSection);
-      } else {
-        let ticking = false;
-        window.addEventListener('scroll', function() {
-          if (!ticking) {
-            window.requestAnimationFrame(function() {
-              if (isCartOpen()) {
-                stickyBar.classList.remove('visible');
-                stickyBar.setAttribute('aria-hidden', 'true');
-              } else {
-                const heroBottom = heroSection.getBoundingClientRect().bottom;
-                if (heroBottom < 100) {
-                  stickyBar.classList.add('visible');
-                  stickyBar.setAttribute('aria-hidden', 'false');
-                } else {
-                  stickyBar.classList.remove('visible');
-                  stickyBar.setAttribute('aria-hidden', 'true');
-                }
-              }
-              ticking = false;
-            });
-            ticking = true;
-          }
-        }, { passive: true });
-      }
-    }
-
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', initStickyBar);
-    } else {
-      initStickyBar();
-    }
-  })();
-</script>
+<script>(function(){function r(){const e=document.getElementById("RtStickyBar"),n=document.getElementById("TheWatch")||document.querySelector(".product-information")||document.querySelector(".product-details");if(!e||!n)return;const o=document.getElementById("RtStickyBtn");o&&o.addEventListener("click",function(t){t.preventDefault();const i=document.querySelector(".rt-btn-buy-now")||document.querySelector('form[action*="/cart/add"] button[type="submit"]')||document.getElementById("TheWatch")||document.querySelector(".product-details");i&&(i.scrollIntoView({behavior:"smooth",block:"center"}),i.tagName==="BUTTON"&&!i.disabled&&i.focus())});function s(){const t=document.getElementById("cart-drawer");return!!(t&&t.hasAttribute("open")||document.querySelector("dialog.theme-drawer__dialog[open]"))}function c(t){if(s()){e.classList.remove("visible"),e.setAttribute("aria-hidden","true");return}t&&t.forEach(function(i){!i.isIntersecting&&i.boundingClientRect.top<0?(e.classList.add("visible"),e.setAttribute("aria-hidden","false")):(e.classList.remove("visible"),e.setAttribute("aria-hidden","true"))})}if(document.addEventListener("theme-drawer:open",function(){e.classList.remove("visible"),e.setAttribute("aria-hidden","true")}),"IntersectionObserver"in window)new IntersectionObserver(c,{threshold:[0],rootMargin:"-60px 0px 0px 0px"}).observe(n);else{let t=!1;window.addEventListener("scroll",function(){t||(window.requestAnimationFrame(function(){s()?(e.classList.remove("visible"),e.setAttribute("aria-hidden","true")):n.getBoundingClientRect().bottom<100?(e.classList.add("visible"),e.setAttribute("aria-hidden","false")):(e.classList.remove("visible"),e.setAttribute("aria-hidden","true")),t=!1}),t=!0)},{passive:!0})}}document.readyState==="loading"?document.addEventListener("DOMContentLoaded",r):r()})();</script>
 
 {% schema %}
 {

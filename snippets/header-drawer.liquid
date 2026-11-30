@@ -44,7 +44,7 @@
 %}
 
 <script
-  src="{{ 'header-drawer.js' | asset_url }}"
+  src="{{ 'header-drawer.min.js' | asset_url }}"
   type="module"
   fetchpriority="low"
 ></script>
@@ -665,7 +665,7 @@
                 {%- if feat_prod.featured_image != blank -%}
                   <img src="{{ feat_prod.featured_image | image_url: width: 140 }}" alt="{{ feat_prod.title | escape }}" class="rt-featured-thumb" width="48" height="48" loading="lazy" decoding="async">
                 {%- else -%}
-                  <img src="{{ 'casio-el-backlight.jpg' | asset_url }}" alt="Casio Vintage A168W" class="rt-featured-thumb" width="48" height="48" loading="lazy" decoding="async">
+                  <img src="{{ 'casio-el-backlight-thumb.jpg' | asset_url }}" alt="Casio Vintage A168W" class="rt-featured-thumb" width="48" height="64" loading="lazy" decoding="async">
                 {%- endif -%}
               </div>
               <div class="rt-featured-info">

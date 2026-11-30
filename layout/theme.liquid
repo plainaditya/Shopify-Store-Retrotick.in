@@ -9,34 +9,7 @@
 >
   <head>
     <meta name="facebook-domain-verification" content="le30bnakv9vf40ypj43ywlw6h6td69" />
-    <script>
-      // Retrotick: Always open in light mode, never in dark mode
-      document.documentElement.setAttribute('data-theme', 'light');
-      try {
-        localStorage.setItem('retrotick_theme', 'light');
-      } catch(e) {}
-
-      // Casio watch click & URL redirection to homepage
-      (function() {
-        var path = window.location.pathname.toLowerCase();
-        if (path.indexOf('/products/') !== -1 && path.indexOf('casio') !== -1) {
-          window.location.replace("{{ routes.root_url }}");
-          return;
-        }
-
-        document.addEventListener('click', function(e) {
-          var casioTarget = e.target.closest('product-card[data-casio="true"], .rt-casio-home-link, a[href*="casio"]');
-          if (casioTarget) {
-            var interactive = e.target.closest('button:not(.product-card__link), input, select, textarea');
-            if (!interactive) {
-              e.preventDefault();
-              e.stopPropagation();
-              window.location.href = "{{ routes.root_url }}";
-            }
-          }
-        }, true);
-      })();
-    </script>
+    <script>document.documentElement.setAttribute("data-theme","light");try{localStorage.setItem("retrotick_theme","light")}catch{}(function(){var e=window.location.pathname.toLowerCase();if(e.indexOf("/products/")!==-1&&e.indexOf("casio")!==-1){window.location.replace("{{ routes.root_url }}");return}document.addEventListener("click",function(t){var o=t.target.closest('product-card[data-casio="true"], .rt-casio-home-link, a[href*="casio"]');if(o){var a=t.target.closest("button:not(.product-card__link), input, select, textarea");a||(t.preventDefault(),t.stopPropagation(),window.location.href="{{ routes.root_url }}")}},!0)})();</script>
     {%- if settings.favicon != blank -%}
       <link
         rel="icon"
@@ -52,6 +25,12 @@
 
     <link rel="preload" href="{{ 'SpaceMono-Regular.woff2' | asset_url }}" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="{{ 'SpaceMono-Bold.woff2' | asset_url }}" as="font" type="font/woff2" crossorigin>
+    {%- unless settings.type_body_font.system? -%}
+      <link rel="preload" href="{{ settings.type_body_font | font_url }}" as="font" type="font/woff2" crossorigin>
+    {%- endunless -%}
+    {%- unless settings.type_heading_font.system? or settings.type_heading_font == settings.type_body_font -%}
+      <link rel="preload" href="{{ settings.type_heading_font | font_url }}" as="font" type="font/woff2" crossorigin>
+    {%- endunless -%}
 
     <style>
       @font-face {
@@ -83,9 +62,6 @@
         src: url('{{ "SpaceMono-BoldItalic.woff2" | asset_url }}') format('woff2');
       }
     </style>
-    <noscript>
-      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap">
-    </noscript>
 
     {%- render 'meta-tags' -%}
     {%- render 'stylesheets' -%}
@@ -111,98 +87,7 @@
         {% sections 'header-group' %}
       </div>
 
-      <script>
-        /**
-         * Sets `--header-height` and `--header-group-height` to measured values before first paint.
-         *
-         * A few CSS rules position content relative to the header at first paint — a hero sized to
-         * the remaining viewport, a transparent header's negative margin. Without a measured value
-         * those rules use the `60px` fallback from `sections/header.liquid`, and the content visibly
-         * jumps once `header.js` corrects the values after load.
-         *
-         * Measuring forces layout mid-parse, so it only runs where a consuming rule exists.
-         * Callers opt in: the transparent-header branch below, or `snippets/measure-header-heights.liquid`,
-         * which any new first-paint consumer must render too.
-         *
-         * Measures once per page; after load, header.js's ResizeObservers keep the values fresh.
-         * The group-height walk mimics calculateHeaderGroupHeight() in utilities.js — keep them
-         * in sync.
-         */
-        window.measureHeaderHeights = (function () {
-          let measured = false;
-
-          return function measureHeaderHeights() {
-            if (measured) return;
-
-            const header = document.querySelector('#header-component');
-            const headerGroup = document.querySelector('#header-group');
-
-            if (!header || !headerGroup) return;
-            measured = true;
-
-            const headerHeight = header.offsetHeight;
-
-            let headerGroupHeight = 0;
-            for (const element of headerGroup.children) {
-              if (element instanceof HTMLElement) headerGroupHeight += element.offsetHeight;
-            }
-
-            /**
-             * A transparent header is absolutely positioned, so the loop above counts its section
-             * wrapper as 0px. When a section follows it in the group, header.liquid pushes that
-             * section down by the header's height using a margin, which offsetHeight also
-             * excludes — so the header's height has to be added back manually.
-             */
-            if (header.hasAttribute('transparent') && header.parentElement?.nextElementSibling) {
-              headerGroupHeight += headerHeight;
-            }
-
-            document.body.style.setProperty('--header-height', `${headerHeight}px`);
-            document.body.style.setProperty('--header-group-height', `${headerGroupHeight}px`);
-          };
-        })();
-
-        /**
-         * Transparent-header rules consume the measured heights at first paint on every
-         * template, so the transparent case opts in globally here instead of per-section.
-         */
-        if (document.querySelector('#header-component')?.hasAttribute('transparent')) {
-          measureHeaderHeights();
-        }
-
-        /**
-         * Sets `--top-row-height`, consumed by the header underlays and submenus. Deferred to a
-         * rAF so the height read doesn't force layout mid-parse, and scoped to the
-         * header, where all consumers live, so the write only invalidates the header subtree.
-         * Mimics the `--top-row-height` write in updateHeaderHeights() in utilities.js
-         */
-        (function setTopRowHeight() {
-          const header = document.querySelector('#header-component');
-          const headerTopRow = header?.querySelector('.header__row--top');
-          if (!headerTopRow) return;
-
-          window.requestAnimationFrame(function () {
-            header.style.setProperty('--top-row-height', `${headerTopRow.getBoundingClientRect().height}px`);
-          });
-        })();
-
-        /**
-         * Sets `--transparent-header-offset-boolean` when the first section must offset itself
-         * under a transparent header. The non-offset case relies on the `0` default declared in
-         * sections/header.liquid — unlike updateTransparentHeaderOffset() in utilities.js, which
-         * re-runs on editor changes and must write '0' to reset a previously written '1'.
-         */
-        (function updateTransparentHeaderOffset() {
-          const header = document.querySelector('#header-component');
-          const headerSection = document.querySelector('#header-group .header-section');
-          if (!headerSection || !header?.hasAttribute('transparent')) return;
-
-          const hasImmediateSection = headerSection.nextElementSibling?.classList.contains('shopify-section');
-          if (!hasImmediateSection) {
-            document.body.style.setProperty('--transparent-header-offset-boolean', '1');
-          }
-        })();
-      </script>
+      <script>window.measureHeaderHeights=(function(){let r=!1;return function(){if(r)return;const e=document.querySelector("#header-component"),n=document.querySelector("#header-group");if(!e||!n)return;r=!0;const a=e.offsetHeight;let o=0;for(const i of n.children)i instanceof HTMLElement&&(o+=i.offsetHeight);e.hasAttribute("transparent")&&e.parentElement?.nextElementSibling&&(o+=a),document.body.style.setProperty("--header-height",`${a}px`),document.body.style.setProperty("--header-group-height",`${o}px`)}})(),document.querySelector("#header-component")?.hasAttribute("transparent")&&measureHeaderHeights(),(function(){const t=document.querySelector("#header-component"),e=t?.querySelector(".header__row--top");e&&window.requestAnimationFrame(function(){t.style.setProperty("--top-row-height",`${e.getBoundingClientRect().height}px`)})})(),(function(){const t=document.querySelector("#header-component"),e=document.querySelector("#header-group .header-section");if(!e||!t?.hasAttribute("transparent"))return;e.nextElementSibling?.classList.contains("shopify-section")||document.body.style.setProperty("--transparent-header-offset-boolean","1")})();</script>
 
       <main
         id="MainContent"
@@ -217,25 +102,7 @@
 
       <footer>
         {% sections 'footer-group' %}
-        <script>
-          (function() {
-            function updateFooterLegal() {
-              var targets = document.querySelectorAll('[class*="text_f9CFLH"], .rt-footer-legal-copy, footer p');
-              for (var i = 0; i < targets.length; i++) {
-                var el = targets[i];
-                if (el.textContent && (el.textContent.indexOf('care@retrotick.in') !== -1 || el.textContent.indexOf('Curating authentic vintage') !== -1)) {
-                  el.innerHTML = '<p class="rt-footer-legal-copy">&copy; 2026 Retrotick.in<br>Owned and operated by Dabh India<br><strong class="rt-footer-legal-biz">Legal Business Name: Dabh India</strong></p><p class="rt-footer-support-copy">Customer Support: <a href="tel:+919211297090">+91 9211297090</a><br>Email: <a href="mailto:q21qq12q@gmail.com">q21qq12q@gmail.com</a><br>Support Hours: Mon-Sat, 10:00 AM - 6:00 PM</p>';
-                  break;
-                }
-              }
-            }
-            if (document.readyState === 'loading') {
-              document.addEventListener('DOMContentLoaded', updateFooterLegal);
-            } else {
-              updateFooterLegal();
-            }
-          })();
-        </script>
+        <script>(function(){function o(){for(var a=document.querySelectorAll('[class*="text_f9CFLH"], .rt-footer-legal-copy, footer p'),e=0;e<a.length;e++){var t=a[e];if(t.textContent&&(t.textContent.indexOf("care@retrotick.in")!==-1||t.textContent.indexOf("Curating authentic vintage")!==-1)){t.innerHTML='<p class="rt-footer-legal-copy">&copy; 2026 Retrotick.in<br>Owned and operated by Dabh India<br><strong class="rt-footer-legal-biz">Legal Business Name: Dabh India</strong></p><p class="rt-footer-support-copy">Customer Support: <a href="tel:+919211297090">+91 9211297090</a><br>Email: <a href="mailto:q21qq12q@gmail.com">q21qq12q@gmail.com</a><br>Support Hours: Mon-Sat, 10:00 AM - 6:00 PM</p>';break}}}document.readyState==="loading"?document.addEventListener("DOMContentLoaded",o):o()})();</script>
       </footer>
     </div>
 

@@ -7,35 +7,35 @@
 <script type="importmap">
   {
     "imports": {
-      "@theme/overflow-list": "{{ 'overflow-list.js' | asset_url }}",
-      "@theme/component": "{{ 'component.js' | asset_url }}",
-      "@theme/dialog": "{{ 'dialog.js' | asset_url }}",
-      "@theme/events": "{{ 'events.js' | asset_url }}",
+      "@theme/overflow-list": "{{ 'overflow-list.min.js' | asset_url }}",
+      "@theme/component": "{{ 'component.min.js' | asset_url }}",
+      "@theme/dialog": "{{ 'dialog.min.js' | asset_url }}",
+      "@theme/events": "{{ 'events.min.js' | asset_url }}",
       "@shopify/events": "https://cdn.shopify.com/storefront/standard-events.js",
-      "@theme/view-event-elements": "{{ 'view-event-elements.js' | asset_url }}",
-      "@theme/focus": "{{ 'focus.js' | asset_url }}",
-      "@theme/morph": "{{ 'morph.js' | asset_url }}",
-      "@theme/paginated-list": "{{ 'paginated-list.js' | asset_url }}",
-      "@theme/performance": "{{ 'performance.js' | asset_url }}",
-      "@theme/product-form": "{{ 'product-form.js' | asset_url }}",
-      "@theme/recently-viewed-products": "{{ 'recently-viewed-products.js' | asset_url }}",
-      "@theme/scrolling": "{{ 'scrolling.js' | asset_url }}",
-      "@theme/section-renderer": "{{ 'section-renderer.js' | asset_url }}",
-      "@theme/section-hydration": "{{ 'section-hydration.js' | asset_url }}",
-      "@theme/money-formatting": "{{ 'money-formatting.js' | asset_url }}",
-      "@theme/utilities": "{{ 'utilities.js' | asset_url }}",
-      "@theme/variant-picker": "{{ 'variant-picker.js' | asset_url }}",
-      "@theme/variant-resolution": "{{ 'variant-resolution.js' | asset_url }}",
-      "@theme/media-gallery": "{{ 'media-gallery.js' | asset_url }}",
-      "@theme/quick-add": "{{ 'quick-add.js' | asset_url }}",
-      "@theme/paginated-list-aspect-ratio": "{{ 'paginated-list-aspect-ratio.js' | asset_url }}",
-      "@theme/component-cart-items": "{{ 'component-cart-items.js' | asset_url }}",
-      "@theme/component-quantity-selector": "{{ 'component-quantity-selector.js' | asset_url }}",
-      "@theme/comparison-slider": "{{ 'comparison-slider.js' | asset_url }}",
-      "@theme/sticky-add-to-cart": "{{ 'sticky-add-to-cart.js' | asset_url }}",
-      "@theme/fly-to-cart": "{{ 'fly-to-cart.js' | asset_url }}",
-      "@theme/scroll-container": "{{ 'scroll-container.js' | asset_url }}",
-      "@theme/theme-drawer": "{{ 'theme-drawer.js' | asset_url }}"
+      "@theme/view-event-elements": "{{ 'view-event-elements.min.js' | asset_url }}",
+      "@theme/focus": "{{ 'focus.min.js' | asset_url }}",
+      "@theme/morph": "{{ 'morph.min.js' | asset_url }}",
+      "@theme/paginated-list": "{{ 'paginated-list.min.js' | asset_url }}",
+      "@theme/performance": "{{ 'performance.min.js' | asset_url }}",
+      "@theme/product-form": "{{ 'product-form.min.js' | asset_url }}",
+      "@theme/recently-viewed-products": "{{ 'recently-viewed-products.min.js' | asset_url }}",
+      "@theme/scrolling": "{{ 'scrolling.min.js' | asset_url }}",
+      "@theme/section-renderer": "{{ 'section-renderer.min.js' | asset_url }}",
+      "@theme/section-hydration": "{{ 'section-hydration.min.js' | asset_url }}",
+      "@theme/money-formatting": "{{ 'money-formatting.min.js' | asset_url }}",
+      "@theme/utilities": "{{ 'utilities.min.js' | asset_url }}",
+      "@theme/variant-picker": "{{ 'variant-picker.min.js' | asset_url }}",
+      "@theme/variant-resolution": "{{ 'variant-resolution.min.js' | asset_url }}",
+      "@theme/media-gallery": "{{ 'media-gallery.min.js' | asset_url }}",
+      "@theme/quick-add": "{{ 'quick-add.min.js' | asset_url }}",
+      "@theme/paginated-list-aspect-ratio": "{{ 'paginated-list-aspect-ratio.min.js' | asset_url }}",
+      "@theme/component-cart-items": "{{ 'component-cart-items.min.js' | asset_url }}",
+      "@theme/component-quantity-selector": "{{ 'component-quantity-selector.min.js' | asset_url }}",
+      "@theme/comparison-slider": "{{ 'comparison-slider.min.js' | asset_url }}",
+      "@theme/sticky-add-to-cart": "{{ 'sticky-add-to-cart.min.js' | asset_url }}",
+      "@theme/fly-to-cart": "{{ 'fly-to-cart.min.js' | asset_url }}",
+      "@theme/scroll-container": "{{ 'scroll-container.min.js' | asset_url }}",
+      "@theme/theme-drawer": "{{ 'theme-drawer.min.js' | asset_url }}"
     }
   }
 </script>
@@ -47,12 +47,12 @@
   lands in <head>.
 {%- endcomment -%}
 <script
-  src="{{ 'standard-actions-override.js' | asset_url }}"
+  src="{{ 'standard-actions-override.min.js' | asset_url }}"
   type="module"
 ></script>
 
 <script
-  src="{{ 'page-view-event.js' | asset_url }}"
+  src="{{ 'page-view-event.min.js' | asset_url }}"
   type="module"
   defer
 ></script>
@@ -62,35 +62,35 @@
     Inlined to avoid a network round trip for a render blocking asset.
   {%- endcomment -%}
   <script>
-    {{- 'view-transitions.js' | inline_asset_content -}}
+    {{- 'view-transitions.min.js' | inline_asset_content -}}
   </script>
 {% endif %}
 
 <link
   rel="modulepreload"
-  href="{{ 'utilities.js' | asset_url }}"
+  href="{{ 'utilities.min.js' | asset_url }}"
   fetchpriority="low"
 >
 <link
   rel="modulepreload"
-  href="{{ 'component.js' | asset_url }}"
+  href="{{ 'component.min.js' | asset_url }}"
   fetchpriority="low"
 >
 
 {% unless template.name == 'index' %}
 <link
   rel="modulepreload"
-  href="{{ 'section-renderer.js' | asset_url }}"
+  href="{{ 'section-renderer.min.js' | asset_url }}"
   fetchpriority="low"
 >
 <link
   rel="modulepreload"
-  href="{{ 'section-hydration.js' | asset_url }}"
+  href="{{ 'section-hydration.min.js' | asset_url }}"
   fetchpriority="low"
 >
 <link
   rel="modulepreload"
-  href="{{ 'morph.js' | asset_url }}"
+  href="{{ 'morph.min.js' | asset_url }}"
   fetchpriority="low"
 >
 {% endunless %}
@@ -98,176 +98,178 @@
 {% if template.name == 'collection' or template.name == 'search' %}
   <link
     rel="modulepreload"
-    href="{{ 'paginated-list-aspect-ratio.js' | asset_url }}"
+    href="{{ 'paginated-list-aspect-ratio.min.js' | asset_url }}"
     fetchpriority="low"
   >
   <link
     rel="modulepreload"
-    href="{{ 'paginated-list.js' | asset_url }}"
+    href="{{ 'paginated-list.min.js' | asset_url }}"
     fetchpriority="low"
   >
 {% endif %}
 
 <link
   rel="modulepreload"
-  href="{{ 'focus.js' | asset_url }}"
+  href="{{ 'focus.min.js' | asset_url }}"
   fetchpriority="low"
 >
 
 {% unless template.name == 'index' %}
 <link
   rel="modulepreload"
-  href="{{ 'recently-viewed-products.js' | asset_url }}"
+  href="{{ 'recently-viewed-products.min.js' | asset_url }}"
   fetchpriority="low"
 >
 <link
   rel="modulepreload"
-  href="{{ 'scrolling.js' | asset_url }}"
+  href="{{ 'scrolling.min.js' | asset_url }}"
   fetchpriority="low"
 >
 {% endunless %}
 
 <link
   rel="modulepreload"
-  href="{{ 'events.js' | asset_url }}"
+  href="{{ 'events.min.js' | asset_url }}"
   fetchpriority="low"
 >
 <script
-  src="{{ 'overflow-list.js' | asset_url }}"
+  src="{{ 'overflow-list.min.js' | asset_url }}"
   type="module"
   fetchpriority="low"
 ></script>
 {% if settings.quick_add or settings.mobile_quick_add %}
   <script
-    src="{{ 'quick-add.js' | asset_url }}"
+    src="{{ 'quick-add.min.js' | asset_url }}"
     type="module"
     fetchpriority="low"
   ></script>
 {% endif %}
 {% if settings.show_cart_note %}
   <script
-    src="{{ 'cart-note.js' | asset_url }}"
+    src="{{ 'cart-note.min.js' | asset_url }}"
     type="module"
     fetchpriority="low"
   ></script>
 {% endif %}
 {% if settings.show_add_discount_code %}
   <script
-    src="{{ 'cart-discount.js' | asset_url }}"
+    src="{{ 'cart-discount.min.js' | asset_url }}"
     type="module"
     fetchpriority="low"
   ></script>
 {% endif %}
 
 <script
-  src="{{ 'dialog.js' | asset_url }}"
+  src="{{ 'dialog.min.js' | asset_url }}"
   type="module"
   fetchpriority="low"
 ></script>
-<script
-  src="{{ 'fly-to-cart.js' | asset_url }}"
-  type="module"
-  fetchpriority="low"
-></script>
+{% if template.name != 'index' or settings.quick_add or settings.mobile_quick_add %}
+  <script
+    src="{{ 'fly-to-cart.min.js' | asset_url }}"
+    type="module"
+    fetchpriority="low"
+  ></script>
+{% endif %}
 
 {% unless template.name == 'index' %}
 <script
-  src="{{ 'variant-picker.js' | asset_url }}"
+  src="{{ 'variant-picker.min.js' | asset_url }}"
   type="module"
   fetchpriority="low"
 ></script>
 <script
-  src="{{ 'product-card.js' | asset_url }}"
+  src="{{ 'product-card.min.js' | asset_url }}"
   type="module"
   fetchpriority="low"
 ></script>
 <script
-  src="{{ 'product-form.js' | asset_url }}"
+  src="{{ 'product-form.min.js' | asset_url }}"
   type="module"
   fetchpriority="low"
 ></script>
 <script
-  src="{{ 'accordion-custom.js' | asset_url }}"
+  src="{{ 'accordion-custom.min.js' | asset_url }}"
   type="module"
   fetchpriority="low"
 ></script>
 <script
-  src="{{ 'media.js' | asset_url }}"
+  src="{{ 'media.min.js' | asset_url }}"
   type="module"
   fetchpriority="low"
 ></script>
 <script
-  src="{{ 'product-price.js' | asset_url }}"
+  src="{{ 'product-price.min.js' | asset_url }}"
   type="module"
   fetchpriority="low"
 ></script>
 <script
-  src="{{ 'product-sku.js' | asset_url }}"
+  src="{{ 'product-sku.min.js' | asset_url }}"
   type="module"
   fetchpriority="low"
 ></script>
 <script
-  src="{{ 'product-inventory.js' | asset_url }}"
+  src="{{ 'product-inventory.min.js' | asset_url }}"
   type="module"
   fetchpriority="low"
 ></script>
 <script
-  src="{{ 'show-more.js' | asset_url }}"
+  src="{{ 'show-more.min.js' | asset_url }}"
   type="module"
   fetchpriority="low"
 ></script>
 <script
-  src="{{ 'slideshow.js' | asset_url }}"
+  src="{{ 'slideshow.min.js' | asset_url }}"
   type="module"
   fetchpriority="low"
 ></script>
 <script
-  src="{{ 'layered-slideshow.js' | asset_url }}"
+  src="{{ 'layered-slideshow.min.js' | asset_url }}"
   type="module"
   fetchpriority="low"
 ></script>
 <script
-  src="{{ 'anchored-popover.js' | asset_url }}"
+  src="{{ 'anchored-popover.min.js' | asset_url }}"
   type="module"
   fetchpriority="low"
 ></script>
 <script
-  src="{{ 'floating-panel.js' | asset_url }}"
+  src="{{ 'floating-panel.min.js' | asset_url }}"
   type="module"
   fetchpriority="low"
 ></script>
 <script
-  src="{{ 'video-background.js' | asset_url }}"
+  src="{{ 'video-background.min.js' | asset_url }}"
   type="module"
   fetchpriority="low"
 ></script>
 <script
-  src="{{ 'component-quantity-selector.js' | asset_url }}"
+  src="{{ 'component-quantity-selector.min.js' | asset_url }}"
   type="module"
   fetchpriority="low"
 ></script>
 <script
-  src="{{ 'media-gallery.js' | asset_url }}"
+  src="{{ 'media-gallery.min.js' | asset_url }}"
   type="module"
   fetchpriority="low"
 ></script>
 <script
-  src="{{ 'rte-formatter.js' | asset_url }}"
+  src="{{ 'rte-formatter.min.js' | asset_url }}"
   type="module"
   fetchpriority="low"
 ></script>
 <script
-  src="{{ 'volume-pricing.js' | asset_url }}"
+  src="{{ 'volume-pricing.min.js' | asset_url }}"
   type="module"
   fetchpriority="low"
 ></script>
 <script
-  src="{{ 'price-per-item.js' | asset_url }}"
+  src="{{ 'price-per-item.min.js' | asset_url }}"
   type="module"
   fetchpriority="low"
 ></script>
 <script
-  src="{{ 'volume-pricing-info.js' | asset_url }}"
+  src="{{ 'volume-pricing-info.min.js' | asset_url }}"
   type="module"
   fetchpriority="low"
 ></script>
@@ -275,7 +277,7 @@
 
 {% if localization.available_countries.size > 1 or localization.available_languages.size > 1 %}
   <script
-    src="{{ 'localization.js' | asset_url }}"
+    src="{{ 'localization.min.js' | asset_url }}"
     type="module"
     fetchpriority="low"
   ></script>
@@ -283,7 +285,7 @@
 
 {% if template == 'product' or template.name == 'product' or request.page_type == 'product' %}
   <script
-    src="{{ 'sticky-add-to-cart.js' | asset_url }}"
+    src="{{ 'sticky-add-to-cart.min.js' | asset_url }}"
     type="module"
     fetchpriority="low"
   ></script>
@@ -294,7 +296,7 @@
 {% endif %}
 
 <script
-  src="{{ 'auto-close-details.js' | asset_url }}"
+  src="{{ 'auto-close-details.min.js' | asset_url }}"
   defer="defer"
 ></script>
 
@@ -304,7 +306,7 @@
     supportsNativePopover,
     popoverPolyfillReady: supportsNativePopover
       ? Promise.resolve()
-      : import("{{ 'popover-polyfill.js' | asset_url }}").then(() => {}),
+      : import("{{ 'popover-polyfill.min.js' | asset_url }}").then(() => {}),
     translations: {
       placeholder_image: `{{ 'content.placeholder_image' | t }}`,
       added: `{{ 'actions.added' | t }}`,
