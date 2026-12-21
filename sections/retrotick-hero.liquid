@@ -107,6 +107,25 @@
               <div class="rt-slide-caption">VIEW 04 // CASE & PROFILE</div>
             </div>
           {%- endif -%}
+
+          <!-- Slide 4: In-Hand Real View (5th Position, Last) -->
+          <div class="rt-slide-panel" data-slide="4">
+            <div class="rt-img-frame rt-frame-profile">
+              <img
+                src="{{ 'gold-in-hand.jpg' | asset_url }}"
+                srcset="{{ 'gold-in-hand-480.jpg' | asset_url }} 480w, {{ 'gold-in-hand.jpg' | asset_url }} 564w"
+                sizes="(max-width: 768px) 92vw, 600px"
+                alt="Vintage Digital Gold Watch In Hand"
+                class="rt-stage-img"
+                loading="lazy"
+                fetchpriority="low"
+                decoding="async"
+                width="564"
+                height="752"
+              >
+            </div>
+            <div class="rt-slide-caption">VIEW 05 // IN-HAND FINISH</div>
+          </div>
         </div>
 
         <!-- Carousel Navigation Arrows -->
@@ -118,19 +137,24 @@
         </button>
 
         <!-- Progress Indicator Dots -->
+        {%- assign dot_idx = 2 -%}
         <div class="rt-progress-dots" id="RtProgressDots">
           <button type="button" class="rt-dot-bar active" data-index="0" aria-label="View 1"></button>
           <button type="button" class="rt-dot-bar" data-index="1" aria-label="View 2"></button>
           {%- if main_img != blank -%}
-            <button type="button" class="rt-dot-bar" data-index="2" aria-label="View 3"></button>
+            <button type="button" class="rt-dot-bar" data-index="{{ dot_idx }}" aria-label="View 3"></button>
+            {%- assign dot_idx = dot_idx | plus: 1 -%}
           {%- endif -%}
           {%- if product.images.size > 2 -%}
-            <button type="button" class="rt-dot-bar" data-index="3" aria-label="View 4"></button>
+            <button type="button" class="rt-dot-bar" data-index="{{ dot_idx }}" aria-label="View 4"></button>
+            {%- assign dot_idx = dot_idx | plus: 1 -%}
           {%- endif -%}
+          <button type="button" class="rt-dot-bar" data-index="{{ dot_idx }}" aria-label="View 5"></button>
         </div>
       </div>
 
       <!-- Visible Visual Thumbnails Row (No Duplicate Images) -->
+      {%- assign thumb_idx = 2 -%}
       <div class="rt-thumb-gallery" id="RtThumbGallery">
         <!-- 1st Thumbnail: Dial -->
         <button type="button" class="rt-thumb-card active" data-slide-target="0">
@@ -150,23 +174,33 @@
 
         <!-- 3rd Thumbnail: Close-Up (Restored Wrist View) -->
         {%- if main_img != blank -%}
-          <button type="button" class="rt-thumb-card" data-slide-target="2">
+          <button type="button" class="rt-thumb-card" data-slide-target="{{ thumb_idx }}">
             <div class="rt-thumb-preview">
               <img src="{{ main_img | image_url: width: 140, height: 140, crop: 'center' }}" alt="Close-Up" width="140" height="140" decoding="async">
             </div>
             <span class="rt-thumb-title">Close-Up</span>
           </button>
+          {%- assign thumb_idx = thumb_idx | plus: 1 -%}
         {%- endif -%}
 
         <!-- 4th Thumbnail: Profile -->
         {%- if product.images.size > 2 -%}
-          <button type="button" class="rt-thumb-card" data-slide-target="3">
+          <button type="button" class="rt-thumb-card" data-slide-target="{{ thumb_idx }}">
             <div class="rt-thumb-preview">
               <img src="{{ product.images[2] | image_url: width: 140, height: 140, crop: 'center' }}" alt="Profile" width="140" height="140" decoding="async">
             </div>
             <span class="rt-thumb-title">Profile</span>
           </button>
+          {%- assign thumb_idx = thumb_idx | plus: 1 -%}
         {%- endif -%}
+
+        <!-- 5th Thumbnail: In-Hand Real View -->
+        <button type="button" class="rt-thumb-card" data-slide-target="{{ thumb_idx }}">
+          <div class="rt-thumb-preview">
+            <img src="{{ 'gold-in-hand-thumb.jpg' | asset_url }}" alt="In-Hand" width="105" height="140" decoding="async">
+          </div>
+          <span class="rt-thumb-title">In-Hand</span>
+        </button>
       </div>
 
       <!-- Quick Backlight Glow Simulator Pill -->
