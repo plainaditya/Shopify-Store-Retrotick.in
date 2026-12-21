@@ -1859,10 +1859,10 @@ html[data-theme="light"] .rt-zero-risk-note {
   border-color: rgba(16, 185, 129, 0.28);
 }
 
-/* Single Compact Row of 4 Trust Icons Under The Button */
+/* Single Compact Row of 3 Trust Icons Under The Button */
 .rt-trust-compact-row {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 10px;
   margin: 10px 0 0;
   width: 100%;
@@ -1883,7 +1883,7 @@ html[data-theme="light"] .rt-zero-risk-note {
 
 @media (max-width: 600px) {
   .rt-trust-compact-row {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 8px;
   }
 }
