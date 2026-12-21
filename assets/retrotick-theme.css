@@ -1833,7 +1833,8 @@ html[data-theme="light"] .rt-btn-add-cart-secondary:hover {
   justify-content: center;
   gap: 8px;
   font-size: 0.80rem;
-  color: var(--rt-text-muted);
+  font-weight: 600;
+  color: var(--rt-text-main);
   margin-bottom: 10px;
   padding: 9px 16px;
   background: rgba(16, 185, 129, 0.06);
