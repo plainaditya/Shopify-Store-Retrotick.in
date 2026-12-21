@@ -36,6 +36,76 @@
   </div>
 </section>
 
+{% stylesheet %}
+.rt-lifestyle-section {
+  background: linear-gradient(180deg, var(--rt-bg-surface) 0%, var(--rt-bg-base) 100%);
+  padding: 5rem 1.5rem;
+  border-bottom: 1px solid var(--rt-border);
+  content-visibility: auto;
+  contain-intrinsic-size: auto 550px;
+}
+html[data-theme="light"] .rt-lifestyle-section {
+  background: linear-gradient(180deg, #ffffff 0%, #f7f8fa 100%);
+  border-color: rgba(0, 0, 0, 0.08);
+}
+.rt-lifestyle-grid {
+  max-width: min(1640px, 95vw);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+@media (max-width: 768px) {
+  .rt-lifestyle-grid { grid-template-columns: 1fr; }
+}
+.rt-lifestyle-card {
+  background: var(--rt-bg-card);
+  border: 1px solid var(--rt-border);
+  border-radius: 16px;
+  padding: 2.2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+html[data-theme="light"] .rt-lifestyle-card {
+  background: #ffffff;
+  border-color: rgba(0, 0, 0, 0.08);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+}
+.rt-lifestyle-tag {
+  font-family: var(--rt-font-tech);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--rt-steel-accent);
+  margin-bottom: 0.75rem;
+  display: inline-block;
+}
+.rt-lifestyle-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--rt-text-main);
+  margin: 0 0 0.8rem 0;
+}
+.rt-lifestyle-desc {
+  font-size: 0.95rem;
+  color: var(--rt-text-muted);
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+.rt-lifestyle-quote {
+  border-left: 2px solid var(--rt-steel-accent);
+  padding-left: 1rem;
+  font-style: italic;
+  font-size: 0.88rem;
+  color: #d1d5db;
+}
+html[data-theme="light"] .rt-lifestyle-quote {
+  color: #374151;
+  border-color: #0c0d12;
+}
+{% endstylesheet %}
+
 {% schema %}
 {
   "name": "Retrotick Unisex Showcase",

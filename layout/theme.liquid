@@ -9,7 +9,7 @@
 >
   <head>
     <meta name="facebook-domain-verification" content="le30bnakv9vf40ypj43ywlw6h6td69" />
-    <script>document.documentElement.setAttribute("data-theme","light");try{localStorage.setItem("retrotick_theme","light")}catch{}(function(){var e=window.location.pathname.toLowerCase();if(e.indexOf("/products/")!==-1&&e.indexOf("casio")!==-1){window.location.replace("{{ routes.root_url }}");return}document.addEventListener("click",function(t){var o=t.target.closest('product-card[data-casio="true"], .rt-casio-home-link, a[href*="casio"]');if(o){var a=t.target.closest("button:not(.product-card__link), input, select, textarea");a||(t.preventDefault(),t.stopPropagation(),window.location.href="{{ routes.root_url }}")}},!0)})();</script>
+    <script>(function(){var e=window.location.pathname.toLowerCase();if(e.indexOf("/products/")!==-1&&e.indexOf("casio")!==-1){window.location.replace("{{ routes.root_url }}");return}document.addEventListener("click",function(t){var o=t.target.closest('product-card[data-casio="true"], .rt-casio-home-link, a[href*="casio"]');if(o){var a=t.target.closest("button:not(.product-card__link), input, select, textarea");a||(t.preventDefault(),t.stopPropagation(),window.location.href="{{ routes.root_url }}")}},!0)})();</script>
     {%- if settings.favicon != blank -%}
       <link
         rel="icon"
@@ -25,6 +25,21 @@
 
     <link rel="preload" href="{{ 'SpaceMono-Regular.woff2' | asset_url }}" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="{{ 'SpaceMono-Bold.woff2' | asset_url }}" as="font" type="font/woff2" crossorigin>
+    {%- if template.name == 'index' -%}
+      {%- assign rt_lcp_prod = collections.all.products.first -%}
+      {%- if rt_lcp_prod.featured_image != blank -%}
+        <link
+          rel="preload"
+          as="image"
+          href="{{ rt_lcp_prod.featured_image | image_url: width: 800 }}"
+          imagesrcset="{{ rt_lcp_prod.featured_image | image_url: width: 400 }} 400w, {{ rt_lcp_prod.featured_image | image_url: width: 600 }} 600w, {{ rt_lcp_prod.featured_image | image_url: width: 800 }} 800w, {{ rt_lcp_prod.featured_image | image_url: width: 960 }} 960w"
+          imagesizes="(max-width: 768px) 92vw, 600px"
+          fetchpriority="high"
+        >
+      {%- else -%}
+        <link rel="preload" as="image" href="{{ 'casio-fallback-dial.jpg' | asset_url }}" fetchpriority="high">
+      {%- endif -%}
+    {%- endif -%}
     {%- unless settings.type_body_font.system? -%}
       <link rel="preload" href="{{ settings.type_body_font | font_url }}" as="font" type="font/woff2" crossorigin>
     {%- endunless -%}
@@ -46,20 +61,6 @@
         font-weight: 700;
         font-display: swap;
         src: url('{{ "SpaceMono-Bold.woff2" | asset_url }}') format('woff2');
-      }
-      @font-face {
-        font-family: 'Space Mono';
-        font-style: italic;
-        font-weight: 400;
-        font-display: swap;
-        src: url('{{ "SpaceMono-Italic.woff2" | asset_url }}') format('woff2');
-      }
-      @font-face {
-        font-family: 'Space Mono';
-        font-style: italic;
-        font-weight: 700;
-        font-display: swap;
-        src: url('{{ "SpaceMono-BoldItalic.woff2" | asset_url }}') format('woff2');
       }
     </style>
 
@@ -102,7 +103,6 @@
 
       <footer>
         {% sections 'footer-group' %}
-        <script>(function(){function o(){for(var a=document.querySelectorAll('[class*="text_f9CFLH"], .rt-footer-legal-copy, footer p'),e=0;e<a.length;e++){var t=a[e];if(t.textContent&&(t.textContent.indexOf("care@retrotick.in")!==-1||t.textContent.indexOf("Curating authentic vintage")!==-1)){t.innerHTML='<p class="rt-footer-legal-copy">&copy; 2026 Retrotick.in<br>Owned and operated by Dabh India<br><strong class="rt-footer-legal-biz">Legal Business Name: Dabh India</strong></p><p class="rt-footer-support-copy">Email: <a href="mailto:retrotick.in@gmail.com">retrotick.in@gmail.com</a><br>Support Hours: Mon-Sat, 10:00 AM - 6:00 PM</p>';break}}}document.readyState==="loading"?document.addEventListener("DOMContentLoaded",o):o()})();</script>
       </footer>
     </div>
 

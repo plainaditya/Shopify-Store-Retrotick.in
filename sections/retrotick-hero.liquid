@@ -245,9 +245,9 @@
         <button type="button" class="rt-thumb-card active" data-slide-target="0">
           <div class="rt-thumb-preview">
             {%- if main_img != blank -%}
-              <img src="{{ main_img | image_url: width: 140, height: 140, crop: 'center' }}" alt="Dial" width="140" height="140" loading="lazy" decoding="async">
+              <img src="{{ main_img | image_url: width: 140, height: 140, crop: 'center' }}" alt="Dial" width="140" height="140" decoding="async">
             {%- else -%}
-              <img src="{{ 'casio-fallback-dial-thumb.jpg' | asset_url }}" alt="Dial" width="94" height="140" loading="lazy" decoding="async">
+              <img src="{{ 'casio-fallback-dial-thumb.jpg' | asset_url }}" alt="Dial" width="94" height="140" decoding="async">
             {%- endif -%}
           </div>
           <span class="rt-thumb-title">Dial</span>
@@ -256,7 +256,7 @@
         <!-- 2nd Thumbnail: EL Glow (Moved to 2nd Position) -->
         <button type="button" class="rt-thumb-card rt-thumb-card-glow" data-slide-target="1">
           <div class="rt-thumb-preview">
-            <img src="{{ 'casio-el-backlight-thumb.jpg' | asset_url }}" alt="EL Glow" width="105" height="140" loading="lazy" decoding="async">
+            <img src="{{ 'casio-el-backlight-thumb.jpg' | asset_url }}" alt="EL Glow" width="105" height="140" decoding="async">
           </div>
           <span class="rt-thumb-title">EL Glow 💡</span>
         </button>
@@ -265,11 +265,11 @@
         <button type="button" class="rt-thumb-card" data-slide-target="2">
           <div class="rt-thumb-preview">
             {%- if product.images.size > 1 -%}
-              <img src="{{ product.images[1] | image_url: width: 140, height: 140, crop: 'center' }}" alt="Close Up" width="140" height="140" loading="lazy" decoding="async">
+              <img src="{{ product.images[1] | image_url: width: 140, height: 140, crop: 'center' }}" alt="Close Up" width="140" height="140" decoding="async">
             {%- elsif main_img != blank -%}
-              <img src="{{ main_img | image_url: width: 140, height: 140, crop: 'center' }}" alt="Close Up" style="transform: scale(1.4);" width="140" height="140" loading="lazy" decoding="async">
+              <img src="{{ main_img | image_url: width: 140, height: 140, crop: 'center' }}" alt="Close Up" style="transform: scale(1.4);" width="140" height="140" decoding="async">
             {%- else -%}
-              <img src="{{ 'casio-fallback-detail-thumb.jpg' | asset_url }}" alt="Close Up" width="140" height="92" loading="lazy" decoding="async">
+              <img src="{{ 'casio-fallback-detail-thumb.jpg' | asset_url }}" alt="Close Up" width="140" height="92" decoding="async">
             {%- endif -%}
           </div>
           <span class="rt-thumb-title">Close-Up</span>
@@ -279,11 +279,11 @@
         <button type="button" class="rt-thumb-card" data-slide-target="3">
           <div class="rt-thumb-preview">
             {%- if product.images.size > 2 -%}
-              <img src="{{ product.images[2] | image_url: width: 140, height: 140, crop: 'center' }}" alt="Steel" width="140" height="140" loading="lazy" decoding="async">
+              <img src="{{ product.images[2] | image_url: width: 140, height: 140, crop: 'center' }}" alt="Steel" width="140" height="140" decoding="async">
             {%- elsif main_img != blank -%}
-              <img src="{{ main_img | image_url: width: 140, height: 140, crop: 'center' }}" alt="Steel" style="transform: rotate(20deg);" width="140" height="140" loading="lazy" decoding="async">
+              <img src="{{ main_img | image_url: width: 140, height: 140, crop: 'center' }}" alt="Steel" style="transform: rotate(20deg);" width="140" height="140" decoding="async">
             {%- else -%}
-              <img src="{{ 'casio-fallback-steel-thumb.jpg' | asset_url }}" alt="Steel" width="140" height="93" loading="lazy" decoding="async">
+              <img src="{{ 'casio-fallback-steel-thumb.jpg' | asset_url }}" alt="Steel" width="140" height="93" decoding="async">
             {%- endif -%}
           </div>
           <span class="rt-thumb-title">Steel Band</span>
@@ -293,11 +293,11 @@
         <button type="button" class="rt-thumb-card" data-slide-target="4">
           <div class="rt-thumb-preview">
             {%- if product.images.size > 3 -%}
-              <img src="{{ product.images[3] | image_url: width: 140, height: 140, crop: 'center' }}" alt="Profile" width="140" height="140" loading="lazy" decoding="async">
+              <img src="{{ product.images[3] | image_url: width: 140, height: 140, crop: 'center' }}" alt="Profile" width="140" height="140" decoding="async">
             {%- elsif main_img != blank -%}
-              <img src="{{ main_img | image_url: width: 140, height: 140, crop: 'center' }}" alt="Profile" width="140" height="140" loading="lazy" decoding="async">
+              <img src="{{ main_img | image_url: width: 140, height: 140, crop: 'center' }}" alt="Profile" width="140" height="140" decoding="async">
             {%- else -%}
-              <img src="{{ 'casio-fallback-detail-thumb.jpg' | asset_url }}" alt="Profile" width="140" height="92" loading="lazy" decoding="async">
+              <img src="{{ 'casio-fallback-detail-thumb.jpg' | asset_url }}" alt="Profile" width="140" height="92" decoding="async">
             {%- endif -%}
           </div>
           <span class="rt-thumb-title">Profile</span>
@@ -334,10 +334,10 @@
       <!-- Human Social Proof Rating with Buyer Avatars -->
       <div class="rt-rating-row">
         <div class="rt-avatar-stack">
-          <img src="{{ 'avatar-1.jpg' | asset_url }}" alt="Verified Buyer" class="rt-avatar-img" width="28" height="28" loading="lazy" decoding="async">
-          <img src="{{ 'avatar-2.jpg' | asset_url }}" alt="Verified Buyer" class="rt-avatar-img" width="28" height="28" loading="lazy" decoding="async">
-          <img src="{{ 'avatar-3.jpg' | asset_url }}" alt="Verified Buyer" class="rt-avatar-img" width="28" height="28" loading="lazy" decoding="async">
-          <img src="{{ 'avatar-4.jpg' | asset_url }}" alt="Verified Buyer" class="rt-avatar-img" width="28" height="28" loading="lazy" decoding="async">
+          <img src="{{ 'avatar-1.jpg' | asset_url }}" alt="Verified Buyer" class="rt-avatar-img" width="28" height="28" decoding="async">
+          <img src="{{ 'avatar-2.jpg' | asset_url }}" alt="Verified Buyer" class="rt-avatar-img" width="28" height="28" decoding="async">
+          <img src="{{ 'avatar-3.jpg' | asset_url }}" alt="Verified Buyer" class="rt-avatar-img" width="28" height="28" decoding="async">
+          <img src="{{ 'avatar-4.jpg' | asset_url }}" alt="Verified Buyer" class="rt-avatar-img" width="28" height="28" decoding="async">
         </div>
         <div class="rt-rating-details">
           <div class="rt-stars">★★★★★</div>
@@ -466,7 +466,7 @@
 </section>
 
 <!-- Rock-Solid 5-Second Carousel & Glow Simulator JavaScript -->
-<script>(function(){function S(){var v=document.querySelectorAll("#RtSlidesViewport .rt-slide-panel"),g=document.querySelectorAll("#RtProgressDots .rt-dot-bar"),h=document.querySelectorAll("#RtThumbGallery .rt-thumb-card"),m=document.getElementById("RtNavPrev"),a=document.getElementById("RtNavNext"),d=document.getElementById("RtGlowSimulatorBtn"),o=document.getElementById("RtGalleryWrapper");if(!v.length)return;var n=0,s=v.length,c=null,E=5e3;function f(){var e=document.getElementById("cart-drawer");if(e&&(e.hasAttribute("open")||e.classList.contains("active")))return!0;var t=document.querySelector("dialog.theme-drawer__dialog[open], dialog[open]");if(t)return!0;var r=document.querySelector('[data-testid="cart-drawer-trigger"][aria-expanded="true"]');return!!r}function p(e){var t=e===1,r=t?"dark":"light";if(d){var L=d.querySelector("span");L&&(t?L.textContent="EL Night Glow Active (Click to Return to Daylight)":L.textContent="Click to test EL Night Backlight")}var T=document.getElementById("RtToggleLabel");T&&(T.textContent=t?"Dark":"Light");var M=document.querySelectorAll("#rt-theme-checkbox, input.rt-theme-toggle-input");if(M.forEach(function(_){_.checked=t}),!f()){var N=document.documentElement.getAttribute("data-theme");if(N!==r){document.documentElement.setAttribute("data-theme",r);try{localStorage.setItem("retrotick_theme",r)}catch{}}}}function l(e){n=(e+s)%s,v.forEach(function(t,r){t.classList.toggle("active",r===n)}),g.forEach(function(t,r){t.classList.toggle("active",r===n)}),h.forEach(function(t,r){t.classList.toggle("active",r===n)}),p(n)}function y(){f()||l(n+1)}function k(){l(n-1)}function i(){u(),c=setInterval(y,E)}function u(){c&&(clearInterval(c),c=null)}function I(){if(u(),n===1)l(0);else{document.documentElement.setAttribute("data-theme","light");try{localStorage.setItem("retrotick_theme","light")}catch{}}}function x(){setTimeout(function(){f()||i()},400)}document.addEventListener("theme-drawer:open",I,!0),document.addEventListener("theme-drawer:close",x,!0),document.addEventListener("click",function(e){e.target.closest('[data-testid="cart-drawer-trigger"], [aria-controls="cart-drawer"], .cart-bubble, .header-actions__action--cart')&&I()},!0);var w=document.getElementById("cart-drawer");if(w){var C=new MutationObserver(function(){f()?I():x()});C.observe(w,{attributes:!0,attributeFilter:["open","class"]});var D=w.querySelector("dialog");D&&C.observe(D,{attributes:!0,attributeFilter:["open","class"]})}a&&a.addEventListener("click",function(e){e.preventDefault(),y(),i()}),m&&m.addEventListener("click",function(e){e.preventDefault(),k(),i()}),h.forEach(function(e){e.addEventListener("click",function(t){t.preventDefault();var r=parseInt(this.getAttribute("data-slide-target"),10);l(r),r===1?u():i()})}),g.forEach(function(e){e.addEventListener("click",function(t){t.preventDefault();var r=parseInt(this.getAttribute("data-index"),10);l(r),r===1?u():i()})}),d&&d.addEventListener("click",function(e){e.preventDefault(),e.stopPropagation(),n===1?(l(0),i()):(l(1),u())});var A=0,R=0,b=document.getElementById("RtSlidesViewport");if(b&&(b.addEventListener("touchstart",function(e){A=e.changedTouches[0].screenX},{passive:!0}),b.addEventListener("touchend",function(e){R=e.changedTouches[0].screenX;var t=A-R;Math.abs(t)>40&&(t>0?y():k(),i())},{passive:!0})),o&&(o.addEventListener("mouseenter",u),o.addEventListener("mouseleave",i)),document.addEventListener("visibilitychange",function(){document.hidden?u():i()}),"IntersectionObserver"in window&&o){var q=new IntersectionObserver(function(e){e.forEach(function(t){t.isIntersecting?i():u()})},{threshold:.1});q.observe(o)}i()}function B(){var v=document.getElementById("RtTimerHours"),g=document.getElementById("RtTimerMinutes"),h=document.getElementById("RtTimerSeconds");if(!v||!g||!h)return;var m="rt_deal_timer_end",a=parseInt(localStorage.getItem(m),10),d=Date.now(),o=2*3600*1e3+2820*1e3+35*1e3;if(!a||isNaN(a)||a<=d){a=d+o;try{localStorage.setItem(m,a)}catch{}}function n(){var s=Math.max(0,a-Date.now());if(s<=0){a=Date.now()+o;try{localStorage.setItem(m,a)}catch{}s=o}var c=Math.floor(s/1e3),E=Math.floor(c/3600),f=Math.floor(c%3600/60),p=c%60;v.textContent=(E<10?"0":"")+E,g.textContent=(f<10?"0":"")+f,h.textContent=(p<10?"0":"")+p}n(),setInterval(n,1e3)}document.readyState==="loading"?document.addEventListener("DOMContentLoaded",function(){S(),B()}):(S(),B())})();</script>
+<script>(function(){function S(){var v=document.querySelectorAll("#RtSlidesViewport .rt-slide-panel"),g=document.querySelectorAll("#RtProgressDots .rt-dot-bar"),h=document.querySelectorAll("#RtThumbGallery .rt-thumb-card"),m=document.getElementById("RtNavPrev"),a=document.getElementById("RtNavNext"),d=document.getElementById("RtGlowSimulatorBtn"),o=document.getElementById("RtGalleryWrapper");if(!v.length)return;var n=0,s=v.length,c=null,E=5e3;function f(){var e=document.getElementById("cart-drawer");if(e&&(e.hasAttribute("open")||e.classList.contains("active")))return!0;var t=document.querySelector("dialog.theme-drawer__dialog[open], dialog[open]");if(t)return!0;var r=document.querySelector('[data-testid="cart-drawer-trigger"][aria-expanded="true"]');return!!r}function p(e){var t=e===1,r=t?"dark":"light";if(d){var L=d.querySelector("span");L&&(t?L.textContent="EL Night Glow Active (Click to Return to Daylight)":L.textContent="Click to test EL Night Backlight")}var T=document.getElementById("RtToggleLabel");T&&(T.textContent=t?"Dark":"Light");var M=document.querySelectorAll("#rt-theme-checkbox, input.rt-theme-toggle-input");if(M.forEach(function(_){_.checked=t}),!f()){var N=document.documentElement.getAttribute("data-theme");if(N!==r){document.documentElement.setAttribute("data-theme",r);try{localStorage.setItem("retrotick_theme",r)}catch{}}}}function l(e){n=(e+s)%s,v.forEach(function(t,r){t.classList.toggle("active",r===n)}),g.forEach(function(t,r){t.classList.toggle("active",r===n)}),h.forEach(function(t,r){t.classList.toggle("active",r===n)}),p(n)}function y(){f()||l(n+1)}function k(){l(n-1)}function i(){u(),c=setInterval(y,E)}function u(){c&&(clearInterval(c),c=null)}function I(){if(u(),n===1)l(0);else{document.documentElement.setAttribute("data-theme","light");try{localStorage.setItem("retrotick_theme","light")}catch{}}}function x(){setTimeout(function(){f()||i()},400)}document.addEventListener("theme-drawer:open",I,!0),document.addEventListener("theme-drawer:close",x,!0),document.addEventListener("click",function(e){e.target.closest('[data-testid="cart-drawer-trigger"], [aria-controls="cart-drawer"], .cart-bubble, .header-actions__action--cart')&&I()},!0);var w=document.getElementById("cart-drawer");if(w){var C=new MutationObserver(function(){f()?I():x()});C.observe(w,{attributes:!0,attributeFilter:["open","class"]});var D=w.querySelector("dialog");D&&C.observe(D,{attributes:!0,attributeFilter:["open","class"]})}a&&a.addEventListener("click",function(e){e.preventDefault(),y(),i()}),m&&m.addEventListener("click",function(e){e.preventDefault(),k(),i()}),h.forEach(function(e){e.addEventListener("click",function(t){t.preventDefault();var r=parseInt(this.getAttribute("data-slide-target"),10);l(r),r===1?u():i()})}),g.forEach(function(e){e.addEventListener("click",function(t){t.preventDefault();var r=parseInt(this.getAttribute("data-index"),10);l(r),r===1?u():i()})}),d&&d.addEventListener("click",function(e){e.preventDefault(),e.stopPropagation(),n===1?(l(0),i()):(l(1),u())});var A=0,R=0,b=document.getElementById("RtSlidesViewport");if(b&&(b.addEventListener("touchstart",function(e){A=e.changedTouches[0].screenX},{passive:!0}),b.addEventListener("touchend",function(e){R=e.changedTouches[0].screenX;var t=A-R;Math.abs(t)>40&&(t>0?y():k(),i())},{passive:!0})),o&&(o.addEventListener("mouseenter",u),o.addEventListener("mouseleave",i)),document.addEventListener("visibilitychange",function(){document.hidden?u():i()}),"IntersectionObserver"in window&&o){var q=new IntersectionObserver(function(e){e.forEach(function(t){t.isIntersecting?i():u()})},{threshold:.1});q.observe(o)}i()}function B(){var v=document.getElementById("RtTimerHours"),g=document.getElementById("RtTimerMinutes"),h=document.getElementById("RtTimerSeconds"),w=document.getElementById("RtDealTimer");if(!v||!g||!h)return;var m="rt_deal_timer_end",a=parseInt(localStorage.getItem(m),10),d=Date.now(),o=2*3600*1e3+2820*1e3+35*1e3,t=null,vis=!0;if(!a||isNaN(a)||a<=d){a=d+o;try{localStorage.setItem(m,a)}catch{}}function n(){var s=Math.max(0,a-Date.now());if(s<=0){a=Date.now()+o;try{localStorage.setItem(m,a)}catch{}s=o}var c=Math.floor(s/1e3),E=Math.floor(c/3600),f=Math.floor(c%3600/60),p=c%60;v.textContent=(E<10?"0":"")+E,g.textContent=(f<10?"0":"")+f,h.textContent=(p<10?"0":"")+p}function st(){if(t){clearInterval(t);t=null}}function go(){if(!document.hidden&&vis&&!t){n();t=setInterval(n,1e3)}}document.addEventListener("visibilitychange",function(){document.hidden?st():go()});"IntersectionObserver"in window&&w?new IntersectionObserver(function(e){vis=e[0].isIntersecting;vis?go():st()}).observe(w):go();n()}document.readyState==="loading"?document.addEventListener("DOMContentLoaded",function(){S(),B()}):(S(),B())})();</script>
 
 {% schema %}
 {

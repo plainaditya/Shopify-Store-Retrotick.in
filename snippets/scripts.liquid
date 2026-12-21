@@ -295,10 +295,12 @@
   </script>
 {% endif %}
 
-<script
-  src="{{ 'auto-close-details.min.js' | asset_url }}"
-  defer="defer"
-></script>
+{% if template.name == 'collection' or template.name == 'search' %}
+  <script
+    src="{{ 'auto-close-details.min.js' | asset_url }}"
+    defer="defer"
+  ></script>
+{% endif %}
 
 <script>
   const supportsNativePopover = 'popover' in HTMLElement.prototype;

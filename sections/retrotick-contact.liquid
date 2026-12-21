@@ -1,3 +1,5 @@
+{{ 'retrotick-contact.min.css' | asset_url | stylesheet_tag }}
+
 {%- liquid
   assign badge_text = section.settings.badge_text | default: "✦ DIRECT CONCIERGE & SUPPORT // RETROTICK.IN"
   assign title = section.settings.title | default: "How Can We Help You Today?"
