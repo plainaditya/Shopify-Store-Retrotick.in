@@ -73,137 +73,83 @@
             <div class="rt-slide-caption rt-caption-glow">VIEW 02 // EL NIGHT BACKLIGHT</div>
           </div>
 
-          <!-- Slide 2: Dial & Casing Close-Up (Uses 1st Image) -->
-          <div class="rt-slide-panel" data-slide="2">
-            <div class="rt-img-frame rt-frame-zoom">
-              {%- if main_img != blank -%}
-                <img
-                  src="{{ main_img | image_url: width: 800 }}"
-                  srcset="{{ main_img | image_url: width: 400 }} 400w, {{ main_img | image_url: width: 600 }} 600w, {{ main_img | image_url: width: 800 }} 800w, {{ main_img | image_url: width: 960 }} 960w"
-                  sizes="(max-width: 768px) 92vw, 600px"
-                  alt="Vintage Digital Gold Dial Detail"
-                  class="rt-stage-img rt-img-macro"
-                  loading="lazy"
-                  fetchpriority="low"
-                  decoding="async"
-                  width="{{ s0_w }}"
-                  height="{{ s0_w | divided_by: s0_h | round }}"
-                >
-              {%- else -%}
-                <img
-                  src="{{ 'casio-fallback-dial.jpg' | asset_url }}"
-                  alt="Vintage Digital Gold Close Up"
-                  class="rt-stage-img rt-img-macro"
-                  loading="lazy"
-                  fetchpriority="low"
-                  decoding="async"
-                  width="800"
-                  height="1198"
-                >
-              {%- endif -%}
+          <!-- Slide 2: Gold Steel Bracelet View (Only if product has distinct image 2 or fallback) -->
+          {%- if product.images.size > 1 or main_img == blank -%}
+            <div class="rt-slide-panel" data-slide="2">
+              <div class="rt-img-frame rt-frame-bracelet">
+                {%- if product.images.size > 1 -%}
+                  {%- assign s2_img = product.images[1] -%}
+                  {%- assign s2_w = s2_img.width | default: 800 | at_most: 800 -%}
+                  {%- assign s2_h = s2_img.aspect_ratio | default: 1.0 -%}
+                  {%- if s2_w <= 0 -%}{%- assign s2_w = 800 -%}{%- endif -%}
+                  {%- if s2_h <= 0 -%}{%- assign s2_h = 1.0 -%}{%- endif -%}
+                  <img
+                    src="{{ s2_img | image_url: width: 800 }}"
+                    srcset="{{ s2_img | image_url: width: 400 }} 400w, {{ s2_img | image_url: width: 600 }} 600w, {{ s2_img | image_url: width: 800 }} 800w, {{ s2_img | image_url: width: 960 }} 960w"
+                    sizes="(max-width: 768px) 92vw, 600px"
+                    alt="Vintage Digital Gold Steel Bracelet"
+                    class="rt-stage-img"
+                    loading="lazy"
+                    fetchpriority="low"
+                    decoding="async"
+                    width="{{ s2_w }}"
+                    height="{{ s2_w | divided_by: s2_h | round }}"
+                  >
+                {%- else -%}
+                  <img
+                    src="{{ 'casio-fallback-steel.jpg' | asset_url }}"
+                    alt="Vintage Digital Gold Steel Links"
+                    class="rt-stage-img"
+                    loading="lazy"
+                    fetchpriority="low"
+                    decoding="async"
+                    width="800"
+                    height="533"
+                  >
+                {%- endif -%}
+              </div>
+              <div class="rt-slide-caption">VIEW 03 // GOLD STEEL BRACELET</div>
             </div>
-            <div class="rt-slide-caption">VIEW 03 // MACRO DETAIL</div>
-          </div>
+          {%- endif -%}
 
-          <!-- Slide 3: Stainless Steel Bracelet View (Shifted to 4th Position) -->
-          <div class="rt-slide-panel" data-slide="3">
-            <div class="rt-img-frame rt-frame-bracelet">
-              {%- if product.images.size > 2 -%}
-                {%- assign s3_img = product.images[2] -%}
-                {%- assign s3_w = s3_img.width | default: 800 | at_most: 800 -%}
-                {%- assign s3_h = s3_img.aspect_ratio | default: 1.0 -%}
-                {%- if s3_w <= 0 -%}{%- assign s3_w = 800 -%}{%- endif -%}
-                {%- if s3_h <= 0 -%}{%- assign s3_h = 1.0 -%}{%- endif -%}
-                <img
-                  src="{{ s3_img | image_url: width: 800 }}"
-                  srcset="{{ s3_img | image_url: width: 400 }} 400w, {{ s3_img | image_url: width: 600 }} 600w, {{ s3_img | image_url: width: 800 }} 800w, {{ s3_img | image_url: width: 960 }} 960w"
-                  sizes="(max-width: 768px) 92vw, 600px"
-                  alt="Vintage Digital Gold Steel Bracelet"
-                  class="rt-stage-img"
-                  loading="lazy"
-                  fetchpriority="low"
-                  decoding="async"
-                  width="{{ s3_w }}"
-                  height="{{ s3_w | divided_by: s3_h | round }}"
-                >
-              {%- elsif main_img != blank -%}
-                <img
-                  src="{{ main_img | image_url: width: 800 }}"
-                  srcset="{{ main_img | image_url: width: 400 }} 400w, {{ main_img | image_url: width: 600 }} 600w, {{ main_img | image_url: width: 800 }} 800w, {{ main_img | image_url: width: 960 }} 960w"
-                  sizes="(max-width: 768px) 92vw, 600px"
-                  alt="Vintage Digital Gold Steel Links"
-                  class="rt-stage-img rt-img-angle"
-                  loading="lazy"
-                  fetchpriority="low"
-                  decoding="async"
-                  width="{{ s0_w }}"
-                  height="{{ s0_w | divided_by: s0_h | round }}"
-                >
-              {%- else -%}
-                <img
-                  src="{{ 'casio-fallback-steel.jpg' | asset_url }}"
-                  alt="Vintage Digital Gold Steel Links"
-                  class="rt-stage-img"
-                  loading="lazy"
-                  fetchpriority="low"
-                  decoding="async"
-                  width="800"
-                  height="533"
-                >
-              {%- endif -%}
+          <!-- Slide 3: Case & Side Profile (Only if product has distinct image 3 or fallback) -->
+          {%- if product.images.size > 2 or main_img == blank -%}
+            <div class="rt-slide-panel" data-slide="3">
+              <div class="rt-img-frame rt-frame-profile">
+                {%- if product.images.size > 2 -%}
+                  {%- assign s3_img = product.images[2] -%}
+                  {%- assign s3_w = s3_img.width | default: 800 | at_most: 800 -%}
+                  {%- assign s3_h = s3_img.aspect_ratio | default: 1.0 -%}
+                  {%- if s3_w <= 0 -%}{%- assign s3_w = 800 -%}{%- endif -%}
+                  {%- if s3_h <= 0 -%}{%- assign s3_h = 1.0 -%}{%- endif -%}
+                  <img
+                    src="{{ s3_img | image_url: width: 800 }}"
+                    srcset="{{ s3_img | image_url: width: 400 }} 400w, {{ s3_img | image_url: width: 600 }} 600w, {{ s3_img | image_url: width: 800 }} 800w, {{ s3_img | image_url: width: 960 }} 960w"
+                    sizes="(max-width: 768px) 92vw, 600px"
+                    alt="Vintage Digital Gold Case & Side Profile"
+                    class="rt-stage-img"
+                    loading="lazy"
+                    fetchpriority="low"
+                    decoding="async"
+                    width="{{ s3_w }}"
+                    height="{{ s3_w | divided_by: s3_h | round }}"
+                  >
+                {%- else -%}
+                  <img
+                    src="{{ 'casio-fallback-detail.jpg' | asset_url }}"
+                    alt="Vintage Digital Gold Case & Side Profile"
+                    class="rt-stage-img"
+                    loading="lazy"
+                    fetchpriority="low"
+                    decoding="async"
+                    width="800"
+                    height="523"
+                  >
+                {%- endif -%}
+              </div>
+              <div class="rt-slide-caption">VIEW 04 // CASE & PROFILE</div>
             </div>
-            <div class="rt-slide-caption">VIEW 04 // GOLD STEEL BRACELET</div>
-          </div>
-
-          <!-- Slide 4: Case & Side Profile (Shifted to 5th Position) -->
-          <div class="rt-slide-panel" data-slide="4">
-            <div class="rt-img-frame rt-frame-profile">
-              {%- if product.images.size > 3 -%}
-                {%- assign s4_img = product.images[3] -%}
-                {%- assign s4_w = s4_img.width | default: 800 | at_most: 800 -%}
-                {%- assign s4_h = s4_img.aspect_ratio | default: 1.0 -%}
-                {%- if s4_w <= 0 -%}{%- assign s4_w = 800 -%}{%- endif -%}
-                {%- if s4_h <= 0 -%}{%- assign s4_h = 1.0 -%}{%- endif -%}
-                <img
-                  src="{{ s4_img | image_url: width: 800 }}"
-                  srcset="{{ s4_img | image_url: width: 400 }} 400w, {{ s4_img | image_url: width: 600 }} 600w, {{ s4_img | image_url: width: 800 }} 800w, {{ s4_img | image_url: width: 960 }} 960w"
-                  sizes="(max-width: 768px) 92vw, 600px"
-                  alt="Vintage Digital Gold Case & Side Profile"
-                  class="rt-stage-img"
-                  loading="lazy"
-                  fetchpriority="low"
-                  decoding="async"
-                  width="{{ s4_w }}"
-                  height="{{ s4_w | divided_by: s4_h | round }}"
-                >
-              {%- elsif main_img != blank -%}
-                <img
-                  src="{{ main_img | image_url: width: 800 }}"
-                  srcset="{{ main_img | image_url: width: 400 }} 400w, {{ main_img | image_url: width: 600 }} 600w, {{ main_img | image_url: width: 800 }} 800w, {{ main_img | image_url: width: 960 }} 960w"
-                  sizes="(max-width: 768px) 92vw, 600px"
-                  alt="Vintage Digital Gold Case & Side Profile"
-                  class="rt-stage-img"
-                  loading="lazy"
-                  fetchpriority="low"
-                  decoding="async"
-                  width="{{ s0_w }}"
-                  height="{{ s0_w | divided_by: s0_h | round }}"
-                >
-              {%- else -%}
-                <img
-                  src="{{ 'casio-fallback-detail.jpg' | asset_url }}"
-                  alt="Vintage Digital Gold Case & Side Profile"
-                  class="rt-stage-img"
-                  loading="lazy"
-                  fetchpriority="low"
-                  decoding="async"
-                  width="800"
-                  height="523"
-                >
-              {%- endif -%}
-            </div>
-            <div class="rt-slide-caption">VIEW 05 // CASE & PROFILE</div>
-          </div>
+          {%- endif -%}
         </div>
 
         <!-- Carousel Navigation Arrows -->
@@ -218,13 +164,16 @@
         <div class="rt-progress-dots" id="RtProgressDots">
           <button type="button" class="rt-dot-bar active" data-index="0" aria-label="View 1"></button>
           <button type="button" class="rt-dot-bar" data-index="1" aria-label="View 2"></button>
-          <button type="button" class="rt-dot-bar" data-index="2" aria-label="View 3"></button>
-          <button type="button" class="rt-dot-bar" data-index="3" aria-label="View 4"></button>
-          <button type="button" class="rt-dot-bar" data-index="4" aria-label="View 5"></button>
+          {%- if product.images.size > 1 or main_img == blank -%}
+            <button type="button" class="rt-dot-bar" data-index="2" aria-label="View 3"></button>
+          {%- endif -%}
+          {%- if product.images.size > 2 or main_img == blank -%}
+            <button type="button" class="rt-dot-bar" data-index="3" aria-label="View 4"></button>
+          {%- endif -%}
         </div>
       </div>
 
-      <!-- Visible Visual Thumbnails Row with 5 Image Previews (New Order: Dial, EL Glow, Close-Up, Steel Band, Profile) -->
+      <!-- Visible Visual Thumbnails Row (No Duplicate Images) -->
       <div class="rt-thumb-gallery" id="RtThumbGallery">
         <!-- 1st Thumbnail: Dial -->
         <button type="button" class="rt-thumb-card active" data-slide-target="0">
@@ -246,45 +195,33 @@
           <span class="rt-thumb-title">EL Glow 💡</span>
         </button>
 
-        <!-- 3rd Thumbnail: Close-Up (Uses 1st Image) -->
-        <button type="button" class="rt-thumb-card" data-slide-target="2">
-          <div class="rt-thumb-preview">
-            {%- if main_img != blank -%}
-              <img src="{{ main_img | image_url: width: 140, height: 140, crop: 'center' }}" alt="Close Up" style="transform: scale(1.4);" width="140" height="140" decoding="async">
-            {%- else -%}
-              <img src="{{ 'casio-fallback-dial-thumb.jpg' | asset_url }}" alt="Close Up" style="transform: scale(1.4);" width="94" height="140" decoding="async">
-            {%- endif -%}
-          </div>
-          <span class="rt-thumb-title">Close-Up</span>
-        </button>
+        <!-- 3rd Thumbnail: Gold Band (Only if product has distinct image 2 or fallback) -->
+        {%- if product.images.size > 1 or main_img == blank -%}
+          <button type="button" class="rt-thumb-card" data-slide-target="2">
+            <div class="rt-thumb-preview">
+              {%- if product.images.size > 1 -%}
+                <img src="{{ product.images[1] | image_url: width: 140, height: 140, crop: 'center' }}" alt="Gold Band" width="140" height="140" decoding="async">
+              {%- else -%}
+                <img src="{{ 'casio-fallback-steel-thumb.jpg' | asset_url }}" alt="Gold Band" width="140" height="93" decoding="async">
+              {%- endif -%}
+            </div>
+            <span class="rt-thumb-title">Gold Band</span>
+          </button>
+        {%- endif -%}
 
-        <!-- 4th Thumbnail: Steel Band (Shifted to 4th Position) -->
-        <button type="button" class="rt-thumb-card" data-slide-target="3">
-          <div class="rt-thumb-preview">
-            {%- if product.images.size > 2 -%}
-              <img src="{{ product.images[2] | image_url: width: 140, height: 140, crop: 'center' }}" alt="Steel" width="140" height="140" decoding="async">
-            {%- elsif main_img != blank -%}
-              <img src="{{ main_img | image_url: width: 140, height: 140, crop: 'center' }}" alt="Steel" style="transform: rotate(20deg);" width="140" height="140" decoding="async">
-            {%- else -%}
-              <img src="{{ 'casio-fallback-steel-thumb.jpg' | asset_url }}" alt="Steel" width="140" height="93" decoding="async">
-            {%- endif -%}
-          </div>
-          <span class="rt-thumb-title">Gold Band</span>
-        </button>
-
-        <!-- 5th Thumbnail: Profile (Shifted to 5th Position) -->
-        <button type="button" class="rt-thumb-card" data-slide-target="4">
-          <div class="rt-thumb-preview">
-            {%- if product.images.size > 3 -%}
-              <img src="{{ product.images[3] | image_url: width: 140, height: 140, crop: 'center' }}" alt="Profile" width="140" height="140" decoding="async">
-            {%- elsif main_img != blank -%}
-              <img src="{{ main_img | image_url: width: 140, height: 140, crop: 'center' }}" alt="Profile" width="140" height="140" decoding="async">
-            {%- else -%}
-              <img src="{{ 'casio-fallback-detail-thumb.jpg' | asset_url }}" alt="Profile" width="140" height="92" decoding="async">
-            {%- endif -%}
-          </div>
-          <span class="rt-thumb-title">Profile</span>
-        </button>
+        <!-- 4th Thumbnail: Profile (Only if product has distinct image 3 or fallback) -->
+        {%- if product.images.size > 2 or main_img == blank -%}
+          <button type="button" class="rt-thumb-card" data-slide-target="3">
+            <div class="rt-thumb-preview">
+              {%- if product.images.size > 2 -%}
+                <img src="{{ product.images[2] | image_url: width: 140, height: 140, crop: 'center' }}" alt="Profile" width="140" height="140" decoding="async">
+              {%- else -%}
+                <img src="{{ 'casio-fallback-detail-thumb.jpg' | asset_url }}" alt="Profile" width="140" height="92" decoding="async">
+              {%- endif -%}
+            </div>
+            <span class="rt-thumb-title">Profile</span>
+          </button>
+        {%- endif -%}
       </div>
 
       <!-- Quick Backlight Glow Simulator Pill -->
