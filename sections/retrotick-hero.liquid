@@ -54,12 +54,12 @@
             <div class="rt-slide-caption">VIEW 01 // FRONT DIAL</div>
           </div>
 
-          <!-- Slide 1: Cyan EL Backlight Night Glow (Moved to 2nd Position) -->
+          <!-- Slide 1: Cyan EL Backlight Night Glow (2nd Position) -->
           <div class="rt-slide-panel rt-slide-night" data-slide="1">
             <div class="rt-img-frame rt-frame-glow rt-frame-el-glow">
               <img
-                src="{{ 'casio-el-backlight.jpg' | asset_url }}"
-                srcset="{{ 'casio-el-backlight-480.jpg' | asset_url }} 480w, {{ 'casio-el-backlight.jpg' | asset_url }} 768w"
+                src="{{ 'gold-el-backlight.jpg' | asset_url }}"
+                srcset="{{ 'gold-el-backlight-480.jpg' | asset_url }} 480w, {{ 'gold-el-backlight.jpg' | asset_url }} 768w"
                 sizes="(max-width: 768px) 92vw, 600px"
                 alt="Vintage Digital Gold EL Night Backlight"
                 class="rt-stage-img rt-img-el-real"
@@ -73,28 +73,10 @@
             <div class="rt-slide-caption rt-caption-glow">VIEW 02 // EL NIGHT BACKLIGHT</div>
           </div>
 
-          <!-- Slide 2: Dial & Casing Close-Up (Shifted to 3rd Position) -->
+          <!-- Slide 2: Dial & Casing Close-Up (Uses 1st Image) -->
           <div class="rt-slide-panel" data-slide="2">
             <div class="rt-img-frame rt-frame-zoom">
-              {%- if product.images.size > 1 -%}
-                {%- assign s2_img = product.images[1] -%}
-                {%- assign s2_w = s2_img.width | default: 800 | at_most: 800 -%}
-                {%- assign s2_h = s2_img.aspect_ratio | default: 1.0 -%}
-                {%- if s2_w <= 0 -%}{%- assign s2_w = 800 -%}{%- endif -%}
-                {%- if s2_h <= 0 -%}{%- assign s2_h = 1.0 -%}{%- endif -%}
-                <img
-                  src="{{ s2_img | image_url: width: 800 }}"
-                  srcset="{{ s2_img | image_url: width: 400 }} 400w, {{ s2_img | image_url: width: 600 }} 600w, {{ s2_img | image_url: width: 800 }} 800w, {{ s2_img | image_url: width: 960 }} 960w"
-                  sizes="(max-width: 768px) 92vw, 600px"
-                  alt="Vintage Digital Gold Dial Close Up"
-                  class="rt-stage-img"
-                  loading="lazy"
-                  fetchpriority="low"
-                  decoding="async"
-                  width="{{ s2_w }}"
-                  height="{{ s2_w | divided_by: s2_h | round }}"
-                >
-              {%- elsif main_img != blank -%}
+              {%- if main_img != blank -%}
                 <img
                   src="{{ main_img | image_url: width: 800 }}"
                   srcset="{{ main_img | image_url: width: 400 }} 400w, {{ main_img | image_url: width: 600 }} 600w, {{ main_img | image_url: width: 800 }} 800w, {{ main_img | image_url: width: 960 }} 960w"
@@ -109,14 +91,14 @@
                 >
               {%- else -%}
                 <img
-                  src="{{ 'casio-fallback-detail.jpg' | asset_url }}"
+                  src="{{ 'casio-fallback-dial.jpg' | asset_url }}"
                   alt="Vintage Digital Gold Close Up"
-                  class="rt-stage-img"
+                  class="rt-stage-img rt-img-macro"
                   loading="lazy"
                   fetchpriority="low"
                   decoding="async"
                   width="800"
-                  height="523"
+                  height="1198"
                 >
               {%- endif -%}
             </div>
@@ -256,23 +238,21 @@
           <span class="rt-thumb-title">Dial</span>
         </button>
 
-        <!-- 2nd Thumbnail: EL Glow (Moved to 2nd Position) -->
+        <!-- 2nd Thumbnail: EL Glow (2nd Position) -->
         <button type="button" class="rt-thumb-card rt-thumb-card-glow" data-slide-target="1">
           <div class="rt-thumb-preview">
-            <img src="{{ 'casio-el-backlight-thumb.jpg' | asset_url }}" alt="EL Glow" width="105" height="140" decoding="async">
+            <img src="{{ 'gold-el-backlight-thumb.jpg' | asset_url }}" alt="EL Glow" width="105" height="140" decoding="async">
           </div>
           <span class="rt-thumb-title">EL Glow 💡</span>
         </button>
 
-        <!-- 3rd Thumbnail: Close-Up (Shifted to 3rd Position) -->
+        <!-- 3rd Thumbnail: Close-Up (Uses 1st Image) -->
         <button type="button" class="rt-thumb-card" data-slide-target="2">
           <div class="rt-thumb-preview">
-            {%- if product.images.size > 1 -%}
-              <img src="{{ product.images[1] | image_url: width: 140, height: 140, crop: 'center' }}" alt="Close Up" width="140" height="140" decoding="async">
-            {%- elsif main_img != blank -%}
+            {%- if main_img != blank -%}
               <img src="{{ main_img | image_url: width: 140, height: 140, crop: 'center' }}" alt="Close Up" style="transform: scale(1.4);" width="140" height="140" decoding="async">
             {%- else -%}
-              <img src="{{ 'casio-fallback-detail-thumb.jpg' | asset_url }}" alt="Close Up" width="140" height="92" decoding="async">
+              <img src="{{ 'casio-fallback-dial-thumb.jpg' | asset_url }}" alt="Close Up" style="transform: scale(1.4);" width="94" height="140" decoding="async">
             {%- endif -%}
           </div>
           <span class="rt-thumb-title">Close-Up</span>
