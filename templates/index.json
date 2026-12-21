@@ -12,8 +12,9 @@
     "retrotick_hero": {
       "type": "retrotick-hero",
       "settings": {
-        "title": "Casio Vintage Unisex Stainless Steel Watch",
-        "subtitle": "The timeless 1980s retro icon."
+        "product": "vintage-digital-gold-unisex-watch",
+        "title": "Vintage Digital Gold Unisex Watch",
+        "subtitle": "The timeless 1980s retro gold icon — brushed gold-tone steel bracelet, crisp digital display, and EL night backlight."
       }
     },
     "retrotick_features": {

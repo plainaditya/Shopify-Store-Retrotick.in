@@ -54,17 +54,13 @@
     assign onboarding = true
   endif
 
-  assign is_casio = false
-  assign product_title_downcase = product.title | downcase
+  assign is_flagship = false
   assign product_handle_downcase = product.handle | downcase
-  if product_title_downcase contains 'casio' or product_handle_downcase contains 'casio'
-    assign is_casio = true
+  if product_handle_downcase == 'vintage-digital-gold-unisex-watch'
+    assign is_flagship = true
   endif
 
   assign card_link_url = product.url
-  if is_casio
-    assign card_link_url = routes.root_url
-  endif
 
   if block_settings.background_color != blank
     render 'contrast-override', background_color: block_settings.background_color, text_color: block_settings.text_color, section_id: block.id
@@ -72,12 +68,11 @@
 %}
 
 <product-card
-  class="product-card size-style{% if is_casio %} rt-casio-card{% endif %}"
+  class="product-card size-style{% if is_flagship %} rt-casio-card{% endif %}"
   style="{% render 'size-style', settings: block_settings %}"
   data-product-id="{{ product.id }}"
-  {% if is_casio %}data-casio="true" data-target-url="{{ routes.root_url }}"{% endif %}
   id="product-card-{{ block.id }}"
-  {% if settings.transition_to_main_product and is_casio == false %}
+  {% if settings.transition_to_main_product %}
     data-product-transition="true"
     data-featured-media-url="{{ featured_media_url }}"
     on:click="/handleViewTransition"
@@ -96,7 +91,7 @@
       {% # Link to product.url so algorithmic variant relevance and tracking params are maintained. %}
       href="{{ card_link_url }}"
     {% endunless %}
-    class="product-card__link{% if is_casio %} rt-casio-home-link{% endif %}"
+    class="product-card__link"
     ref="productCardLink"
     aria-label="{{ product.title | escape }}"
   ></a>
@@ -125,9 +120,9 @@
       {% if block_settings.padding-block-end > 0 %}--zoom-out-padding-block-end: min(var(--padding-xs), {{ block_settings.padding-block-end | times: 0.7}}px);{% endif %}
     "
   >
-    {% if is_casio %}
+    {% if is_flagship %}
       <div class="rt-card-floating-badge rt-badge-casio">
-        <span class="rt-badge-star">★</span> FLAGSHIP // CASIO STEEL
+        <span class="rt-badge-star">★</span> FLAGSHIP // RETRO GOLD
       </div>
     {% else %}
       <div class="rt-card-floating-badge">
@@ -146,8 +141,10 @@
 
     {%- if card_desc == blank -%}
       {%- assign title_lower = product.title | downcase -%}
-      {%- if title_lower contains 'casio' -%}
-        {%- assign card_desc = 'Iconic 1980s Japanese digital timepiece with brushed vintage steel bracelet.' -%}
+      {%- if title_lower contains 'vintage digital' or title_lower contains 'gold' -%}
+        {%- assign card_desc = 'Timeless 1980s retro digital timepiece with brushed gold-tone steel bracelet.' -%}
+      {%- elsif title_lower contains 'casio' -%}
+        {%- assign card_desc = 'Classic 1980s retro digital timepiece with brushed stainless steel bracelet.' -%}
       {%- elsif title_lower contains 'women' or title_lower contains 'fancy' -%}
         {%- assign card_desc = 'Delicate crystal-accented bezel with polished rose gold tone multi-link bracelet.' -%}
       {%- elsif title_lower contains 'arabic' or title_lower contains 'matte' -%}
@@ -164,7 +161,7 @@
       <span class="rt-card-footer-dot">•</span>
       <span class="rt-card-footer-item">🚚 Pan-India COD</span>
       <span class="rt-card-footer-dot">•</span>
-      <span class="rt-card-footer-item">🛡️ Authentic</span>
+      <span class="rt-card-footer-item">✨ Quality Checked</span>
     </div>
   </div>
 </product-card>

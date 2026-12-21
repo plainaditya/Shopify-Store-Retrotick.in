@@ -1,5 +1,5 @@
 {%- liquid
-  assign current_prod = closest.product | default: product | default: section.settings.product | default: collections.all.products.first
+  assign current_prod = closest.product | default: product | default: section.settings.product | default: all_products['vintage-digital-gold-unisex-watch'] | default: collections.all.products.first
   assign prod_price = current_prod.price | default: 99900 | money_without_trailing_zeros
   assign compare_price = current_prod.compare_at_price | money_without_trailing_zeros
 -%}
@@ -31,7 +31,7 @@
         {%- endif -%}
       </div>
       <div class="rt-sticky-info">
-        <p class="rt-sticky-title">{{ current_prod.title | default: "Casio Vintage A168W Steel" }}</p>
+        <p class="rt-sticky-title">{{ current_prod.title | default: "Vintage Digital Gold Unisex Watch" }}</p>
         <p class="rt-sticky-price">
           <strong class="rt-sticky-main-price">{{ prod_price }}</strong>
           {%- if current_prod.compare_at_price > current_prod.price -%}

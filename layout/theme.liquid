@@ -9,7 +9,6 @@
 >
   <head>
     <meta name="facebook-domain-verification" content="le30bnakv9vf40ypj43ywlw6h6td69" />
-    <script>(function(){var e=window.location.pathname.toLowerCase();if(e.indexOf("/products/")!==-1&&e.indexOf("casio")!==-1){window.location.replace("{{ routes.root_url }}");return}document.addEventListener("click",function(t){var o=t.target.closest('product-card[data-casio="true"], .rt-casio-home-link, a[href*="casio"]');if(o){var a=t.target.closest("button:not(.product-card__link), input, select, textarea");a||(t.preventDefault(),t.stopPropagation(),window.location.href="{{ routes.root_url }}")}},!0)})();</script>
     {%- if settings.favicon != blank -%}
       <link
         rel="icon"
@@ -26,7 +25,7 @@
     <link rel="preload" href="{{ 'SpaceMono-Regular.woff2' | asset_url }}" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="{{ 'SpaceMono-Bold.woff2' | asset_url }}" as="font" type="font/woff2" crossorigin>
     {%- if template.name == 'index' -%}
-      {%- assign rt_lcp_prod = collections.all.products.first -%}
+      {%- assign rt_lcp_prod = all_products['vintage-digital-gold-unisex-watch'] | default: collections.all.products.first -%}
       {%- if rt_lcp_prod.featured_image != blank -%}
         <link
           rel="preload"

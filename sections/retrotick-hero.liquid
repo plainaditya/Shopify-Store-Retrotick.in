@@ -1,5 +1,8 @@
 {%- liquid
-  assign product = section.settings.product | default: collections.all.products.first
+  assign product = section.settings.product
+  if product == blank
+    assign product = all_products['vintage-digital-gold-unisex-watch'] | default: collections.all.products.first
+  endif
   assign current_variant = product.selected_or_first_available_variant
   assign main_img = product.featured_image
 -%}
@@ -12,7 +15,7 @@
         <!-- Floating Live Badge -->
         <div class="rt-stage-badge">
           <span class="rt-badge-pulse"></span>
-          <span>100% Original Casio Quartz</span>
+          <span>Retro Gold Digital Edition</span>
         </div>
 
         <!-- Slides Container (Crossfade Architecture) -->
@@ -39,7 +42,7 @@
               {%- else -%}
                 <img
                   src="{{ 'casio-fallback-dial.jpg' | asset_url }}"
-                  alt="Casio Vintage Stainless Steel Watch"
+                  alt="Vintage Digital Gold Unisex Watch"
                   class="rt-stage-img"
                   loading="eager"
                   fetchpriority="high"
@@ -58,7 +61,7 @@
                 src="{{ 'casio-el-backlight.jpg' | asset_url }}"
                 srcset="{{ 'casio-el-backlight-480.jpg' | asset_url }} 480w, {{ 'casio-el-backlight.jpg' | asset_url }} 768w"
                 sizes="(max-width: 768px) 92vw, 600px"
-                alt="Casio Vintage EL Night Backlight"
+                alt="Vintage Digital Gold EL Night Backlight"
                 class="rt-stage-img rt-img-el-real"
                 loading="lazy"
                 fetchpriority="low"
@@ -83,7 +86,7 @@
                   src="{{ s2_img | image_url: width: 800 }}"
                   srcset="{{ s2_img | image_url: width: 400 }} 400w, {{ s2_img | image_url: width: 600 }} 600w, {{ s2_img | image_url: width: 800 }} 800w, {{ s2_img | image_url: width: 960 }} 960w"
                   sizes="(max-width: 768px) 92vw, 600px"
-                  alt="Casio Dial Close Up"
+                  alt="Vintage Digital Gold Dial Close Up"
                   class="rt-stage-img"
                   loading="lazy"
                   fetchpriority="low"
@@ -96,7 +99,7 @@
                   src="{{ main_img | image_url: width: 800 }}"
                   srcset="{{ main_img | image_url: width: 400 }} 400w, {{ main_img | image_url: width: 600 }} 600w, {{ main_img | image_url: width: 800 }} 800w, {{ main_img | image_url: width: 960 }} 960w"
                   sizes="(max-width: 768px) 92vw, 600px"
-                  alt="Casio Dial Detail"
+                  alt="Vintage Digital Gold Dial Detail"
                   class="rt-stage-img rt-img-macro"
                   loading="lazy"
                   fetchpriority="low"
@@ -107,7 +110,7 @@
               {%- else -%}
                 <img
                   src="{{ 'casio-fallback-detail.jpg' | asset_url }}"
-                  alt="Casio Vintage Close Up"
+                  alt="Vintage Digital Gold Close Up"
                   class="rt-stage-img"
                   loading="lazy"
                   fetchpriority="low"
@@ -133,7 +136,7 @@
                   src="{{ s3_img | image_url: width: 800 }}"
                   srcset="{{ s3_img | image_url: width: 400 }} 400w, {{ s3_img | image_url: width: 600 }} 600w, {{ s3_img | image_url: width: 800 }} 800w, {{ s3_img | image_url: width: 960 }} 960w"
                   sizes="(max-width: 768px) 92vw, 600px"
-                  alt="Casio Steel Bracelet"
+                  alt="Vintage Digital Gold Steel Bracelet"
                   class="rt-stage-img"
                   loading="lazy"
                   fetchpriority="low"
@@ -146,7 +149,7 @@
                   src="{{ main_img | image_url: width: 800 }}"
                   srcset="{{ main_img | image_url: width: 400 }} 400w, {{ main_img | image_url: width: 600 }} 600w, {{ main_img | image_url: width: 800 }} 800w, {{ main_img | image_url: width: 960 }} 960w"
                   sizes="(max-width: 768px) 92vw, 600px"
-                  alt="Casio Steel Links"
+                  alt="Vintage Digital Gold Steel Links"
                   class="rt-stage-img rt-img-angle"
                   loading="lazy"
                   fetchpriority="low"
@@ -157,7 +160,7 @@
               {%- else -%}
                 <img
                   src="{{ 'casio-fallback-steel.jpg' | asset_url }}"
-                  alt="Casio Steel Links"
+                  alt="Vintage Digital Gold Steel Links"
                   class="rt-stage-img"
                   loading="lazy"
                   fetchpriority="low"
@@ -183,7 +186,7 @@
                   src="{{ s4_img | image_url: width: 800 }}"
                   srcset="{{ s4_img | image_url: width: 400 }} 400w, {{ s4_img | image_url: width: 600 }} 600w, {{ s4_img | image_url: width: 800 }} 800w, {{ s4_img | image_url: width: 960 }} 960w"
                   sizes="(max-width: 768px) 92vw, 600px"
-                  alt="Casio Case & Side Profile"
+                  alt="Vintage Digital Gold Case & Side Profile"
                   class="rt-stage-img"
                   loading="lazy"
                   fetchpriority="low"
@@ -196,7 +199,7 @@
                   src="{{ main_img | image_url: width: 800 }}"
                   srcset="{{ main_img | image_url: width: 400 }} 400w, {{ main_img | image_url: width: 600 }} 600w, {{ main_img | image_url: width: 800 }} 800w, {{ main_img | image_url: width: 960 }} 960w"
                   sizes="(max-width: 768px) 92vw, 600px"
-                  alt="Casio Case & Side Profile"
+                  alt="Vintage Digital Gold Case & Side Profile"
                   class="rt-stage-img"
                   loading="lazy"
                   fetchpriority="low"
@@ -207,7 +210,7 @@
               {%- else -%}
                 <img
                   src="{{ 'casio-fallback-detail.jpg' | asset_url }}"
-                  alt="Casio Case & Side Profile"
+                  alt="Vintage Digital Gold Case & Side Profile"
                   class="rt-stage-img"
                   loading="lazy"
                   fetchpriority="low"
@@ -322,12 +325,12 @@
       </div>
 
       <div class="rt-product-header">
-        <span class="rt-category-tag">CASIO ARCHIVE SERIES • 1980s UNISEX ICON</span>
+        <span class="rt-category-tag">RETRO ARCHIVE SERIES • 1980s UNISEX ICON</span>
         <h1 class="rt-product-title">
-          {{ section.settings.title | default: product.title | default: "Casio Vintage A168W Stainless Steel Watch" }}
+          {{ section.settings.title | default: product.title | default: "Vintage Digital Gold Unisex Watch" }}
         </h1>
         <p class="rt-product-subtitle">
-          {{ section.settings.subtitle | default: "The definitive 1980s Japanese classic that never went out of style. Built in durable chrome-plated steel with Casio’s original cyan ElectroLuminescence backlight, daily alarm, stopwatch, and a bulletproof 7-year battery." }}
+          {{ section.settings.subtitle | default: "The timeless 1980s retro gold icon — brushed gold-tone steel bracelet, crisp digital display, EL night backlight, daily alarm, and stopwatch." }}
         </p>
       </div>
 
@@ -456,8 +459,8 @@
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
           </div>
           <div class="rt-trust-compact-label">
-            <span>100% Genuine</span>
-            <span>Casio</span>
+            <span>Brushed Gold</span>
+            <span>Steel Finish</span>
           </div>
         </div>
       </div>
@@ -481,13 +484,13 @@
       "type": "text",
       "id": "title",
       "label": "Custom Title Override",
-      "default": "Casio Vintage Unisex Stainless Steel Watch"
+      "default": "Vintage Digital Gold Unisex Watch"
     },
     {
       "type": "textarea",
       "id": "subtitle",
       "label": "Subtitle",
-      "default": "The timeless 1980s retro icon."
+      "default": "The timeless 1980s retro gold icon — brushed gold-tone steel bracelet, crisp digital display, and EL night backlight."
     }
   ],
   "presets": [
