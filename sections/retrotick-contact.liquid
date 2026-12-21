@@ -2,9 +2,7 @@
   assign badge_text = section.settings.badge_text | default: "✦ DIRECT CONCIERGE & SUPPORT // RETROTICK.IN"
   assign title = section.settings.title | default: "How Can We Help You Today?"
   assign subtitle = section.settings.subtitle | default: "Have questions regarding your Casio Vintage Steel order, sizing, or express COD dispatch tracking? Our dedicated support team is available 6 days a week."
-  assign phone = section.settings.phone | default: "+91 9211297090"
-  assign whatsapp = section.settings.whatsapp | default: "+91 9211297090"
-  assign email = section.settings.email | default: "q21qq12q@gmail.com"
+  assign email = section.settings.email | default: "retrotick.in@gmail.com"
   assign hours = section.settings.hours | default: "Mon - Sat: 10:00 AM – 6:00 PM IST"
   assign legal_biz = section.settings.legal_biz | default: "Dabh India"
 -%}
@@ -62,45 +60,7 @@
           </div>
 
           <div class="rt-channels-list">
-            <!-- Channel 1: WhatsApp (Primary & Fastest) -->
-            <a href="https://wa.me/919211297090?text=Hi%20Retrotick%2C%20I%20have%20an%20inquiry%20regarding%20my%20order" 
-               target="_blank" 
-               rel="noopener noreferrer" 
-               class="rt-channel-item rt-channel-whatsapp">
-              <div class="rt-channel-icon-box">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
-                </svg>
-              </div>
-              <div class="rt-channel-details">
-                <div class="rt-channel-meta">
-                  <span class="rt-channel-label">WHATSAPP CHAT</span>
-                  <span class="rt-channel-pill rt-pill-fast">FASTEST RESPONSE</span>
-                </div>
-                <div class="rt-channel-value">{{ whatsapp }}</div>
-                <div class="rt-channel-hint">Instant updates on tracking, dispatch & COD</div>
-              </div>
-              <div class="rt-channel-arrow">➔</div>
-            </a>
-
-            <!-- Channel 2: Phone Hotline -->
-            <a href="tel:{{ phone | replace: ' ', '' }}" class="rt-channel-item rt-channel-phone">
-              <div class="rt-channel-icon-box">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
-                </svg>
-              </div>
-              <div class="rt-channel-details">
-                <div class="rt-channel-meta">
-                  <span class="rt-channel-label">PHONE SUPPORT</span>
-                </div>
-                <div class="rt-channel-value">{{ phone }}</div>
-                <div class="rt-channel-hint">Direct line to our customer care desk</div>
-              </div>
-              <div class="rt-channel-arrow">➔</div>
-            </a>
-
-            <!-- Channel 3: Email Support -->
+            <!-- Channel: Email Support -->
             <a href="mailto:{{ email }}" class="rt-channel-item rt-channel-email">
               <div class="rt-channel-icon-box">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -187,7 +147,7 @@
             <div class="rt-form-title-wrap">
               <span class="rt-card-tag">SECURE TRANSMISSION</span>
               <h2 class="rt-form-title">Send a Direct Message</h2>
-              <p class="rt-form-sub">We reply swiftly via Email or WhatsApp. Please provide as much detail as possible.</p>
+              <p class="rt-form-sub">We reply swiftly via Email. Please provide as much detail as possible.</p>
             </div>
           </div>
 
@@ -197,7 +157,7 @@
                 <div class="rt-alert-icon">✓</div>
                 <div>
                   <strong>Message Transmitted Successfully!</strong>
-                  <p>Thank you for reaching out to Retrotick. Our concierge support team has received your message and will respond via email or WhatsApp within 2 hours.</p>
+                  <p>Thank you for reaching out to Retrotick. Our concierge support team has received your message and will respond via email within 2 hours.</p>
                 </div>
               </div>
             {%- endif -%}
@@ -395,7 +355,7 @@
               <span class="rt-faq-chevron">+</span>
             </summary>
             <div class="rt-faq-answer">
-              <p>We provide a 30-Day Hassle-Free Replacement Guarantee. In the rare event your timepiece arrives with transit damage or an operational defect, message our WhatsApp support (+91 9211297090) with a quick 5-second video or photo. We will immediately arrange a priority replacement at no extra charge.</p>
+              <p>We provide a 30-Day Hassle-Free Replacement Guarantee. In the rare event your timepiece arrives with transit damage or an operational defect, email our support team (retrotick.in@gmail.com) with a quick 5-second video or photo. We will immediately arrange a priority replacement at no extra charge.</p>
             </div>
           </details>
         </div>
@@ -428,21 +388,9 @@
     },
     {
       "type": "text",
-      "id": "phone",
-      "label": "Phone Number",
-      "default": "+91 9211297090"
-    },
-    {
-      "type": "text",
-      "id": "whatsapp",
-      "label": "WhatsApp Number",
-      "default": "+91 9211297090"
-    },
-    {
-      "type": "text",
       "id": "email",
       "label": "Support Email",
-      "default": "q21qq12q@gmail.com"
+      "default": "retrotick.in@gmail.com"
     },
     {
       "type": "text",
